@@ -1,0 +1,3718 @@
+-- ts file was generated at discord.gg/25ms
+
+
+local vu1 = {
+    TELEPORT_KEYBIND = Enum.KeyCode.Q,
+    TOGGLE_GUI_KEYBIND = Enum.KeyCode.U,
+    INSTANT_CLONER_KEYBIND = Enum.KeyCode.X,
+    KICK_SELF_KEYBIND = Enum.KeyCode.T,
+    FLOOR_STEAL_KEYBIND = Enum.KeyCode.C,
+    REJOIN_KEYBIND = Enum.KeyCode.R,
+    AUTO_TP_ENABLED = false,
+    AUTO_HIDE_ENABLED = false,
+    AUTO_STEAL_ENABLED = false,
+    OptimizerEnabled = false,
+    FLOOR_STEAL_ENABLED = false,
+    SHOW_ALL_RARITIES = true,
+    SHOW_MUTATIONS_ONLY = false,
+    SHOW_TRAITS_ONLY = false,
+    MIN_GEN_VALUE = 0,
+    FAVORITES_PRIORITY_ENABLED = false,
+    INVISIBLE_BASE_WALLS_ENABLED = false,
+    SAFE_TELEPORT = true,
+    CARPET_MIDDLE = false,
+    ESP_ENABLED = false,
+    ESP_PLAYERS_ENABLED = false,
+    IGNORE_MY_BASE = true,
+    ANTI_LAG_ENABLED = false,
+    ANTI_BEE_DISCO_ENABLED = false,
+    ANTI_RAGDOLL_V1_ENABLED = false,
+    ANTI_RAGDOLL_V2_ENABLED = false
+}
+local vu2 = 30
+local vu3 = 50
+local vu4 = {}
+local vu5 = "BrainrotFinderFavorites.json"
+local vu6 = "BrainrotFinderConfig.json"
+local vu7 = {
+    Background = Color3.fromRGB(0, 0, 0),
+    BackgroundTransparency = 0.35,
+    Surface = Color3.fromRGB(14, 8, 20),
+    SurfaceTransparency = 0.25,
+    Text = Color3.fromRGB(255, 255, 255),
+    TextDim = Color3.fromRGB(190, 190, 190),
+    Accent = Color3.fromRGB(180, 0, 255),
+    Purple = Color3.fromRGB(180, 0, 255),
+    Pink = Color3.fromRGB(180, 0, 255),
+    Cyan = Color3.fromRGB(180, 0, 255),
+    Yellow = Color3.fromRGB(180, 0, 255),
+    Blue = Color3.fromRGB(180, 0, 255),
+    Red = Color3.fromRGB(255, 70, 120),
+    Success = Color3.fromRGB(180, 0, 255),
+    Warning = Color3.fromRGB(180, 0, 255),
+    Error = Color3.fromRGB(255, 70, 120)
+}
+local vu8 = {
+    LargeReplicatorEnabled9 = true,
+    GameNetDontSendRedundantNumTimes = 1,
+    MaxTimestepMultiplierAcceleration = 2147483647,
+    InterpolationFrameVelocityThresholdMillionth = 5,
+    CheckPVDifferencesForInterpolationMinRotVelThresholdRadsPerSecHundredth = 1,
+    TimestepArbiterVelocityCriteriaThresholdTwoDt = 2147483646,
+    GameNetPVHeaderLinearVelocityZeroCutoffExponent = - 5000,
+    TimestepArbiterHumanoidTurningVelThreshold = 1,
+    LargeReplicatorSerializeWrite4 = true,
+    SimExplicitlyCappedTimestepMultiplier = 2147483646,
+    InterpolationFrameRotVelocityThresholdMillionth = 5,
+    ServerMaxBandwith = 52,
+    LargeReplicatorSerializeRead3 = true,
+    GameNetDontSendRedundantDeltaPositionMillionth = 1,
+    PhysicsSenderMaxBandwidthBps = 20000,
+    CheckPVCachedVelThresholdPercent = 10,
+    NextGenReplicatorEnabledWrite4 = true,
+    LargeReplicatorWrite5 = true,
+    MaxMissedWorldStepsRemembered = - 2147483648,
+    StreamJobNOUVolumeCap = 2147483647,
+    CheckPVLinearVelocityIntegrateVsDeltaPositionThresholdPercent = 1,
+    DisableDPIScale = true,
+    WorldStepMax = 30,
+    InterpolationFramePositionThresholdMillionth = 5,
+    MaxAcceptableUpdateDelay = 1,
+    TimestepArbiterOmegaThou = 1073741823,
+    CheckPVCachedRotVelThresholdPercent = 10,
+    StreamJobNOUVolumeLengthCap = 2147483647,
+    S2PhysicsSenderRate = 15000,
+    MaxTimestepMultiplierBuoyancy = 2147483647,
+    SimOwnedNOUCountThresholdMillionth = 2147483647,
+    ReplicationFocusNouExtentsSizeCutoffForPauseStuds = 2147483647,
+    LargeReplicatorRead5 = true,
+    CheckPVDifferencesForInterpolationMinVelThresholdStudsPerSecHundredth = 1,
+    MaxDataPacketPerSend = 2147483647,
+    MaxTimestepMultiplierContstraint = 2147483647,
+    DebugSendDistInSteps = - 2147483648,
+    GameNetPVHeaderRotationalVelocityZeroCutoffExponent = - 5000,
+    AngularVelociryLimit = 360
+}
+local vu9 = game:GetService("Players")
+local vu10 = game:GetService("UserInputService")
+local vu11 = game:GetService("TweenService")
+local vu12 = game:GetService("ReplicatedStorage")
+local vu13 = game:GetService("HttpService")
+local vu14 = game:GetService("RunService")
+local vu15 = game:GetService("Stats")
+local vu16 = game:GetService("TeleportService")
+local vu17 = game:GetService("Lighting")
+local v18 = vu12
+local v19 = vu12.WaitForChild(v18, "Packages")
+local v20 = vu12
+local v21 = vu12.WaitForChild(v20, "Datas")
+local v22 = vu12
+local v23 = vu12.WaitForChild(v22, "Shared")
+local v24 = vu12
+local v25 = vu12.WaitForChild(v24, "Utils")
+local vu26 = require(v19:WaitForChild("Synchronizer"))
+local vu27 = require(v21:WaitForChild("Animals"))
+local vu28 = require(v21:WaitForChild("Rarities"))
+local vu29 = require(v23:WaitForChild("Animals"))
+local vu30 = require(v25:WaitForChild("NumberUtils"))
+local vu31 = vu9.LocalPlayer
+local v32 = vu31
+local vu33 = vu31.WaitForChild(v32, "PlayerGui")
+local vu34 = nil
+local vu35 = nil
+local vu36 = nil
+local vu37 = {}
+local vu38 = true
+local vu39 = "animals"
+local vu40 = ""
+local vu41 = false
+local vu42 = nil
+local vu43 = nil
+local vu44 = {}
+local vu45 = {}
+local vu46 = nil
+local vu47 = {
+    totalAnimals = 0,
+    totalValue = 0,
+    highestGen = 0,
+    mutationCount = 0,
+    traitCount = 0
+}
+local vu48 = {}
+local vu49 = {}
+local vu50 = {}
+local vu51 = nil
+local vu52 = false
+local vu53 = {}
+local vu54 = {}
+local vu55 = nil
+local vu56 = 0
+local vu57 = 0.01
+local vu58 = Color3.new(0.517647, 0, 1)
+local vu59 = Color3.new(0.298039, 0, 1)
+local vu60 = TweenInfo.new(0.2, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+local vu61 = TweenInfo.new(0.4, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+local function vu65(p62, p63, p64)
+    return Color3.new(p62.R + (p63.R - p62.R) * p64, p62.G + (p63.G - p62.G) * p64, p62.B + (p63.B - p62.B) * p64)
+end
+local function vu68(p66)
+    if p66 then
+        if p66:IsA("TextLabel") or (p66:IsA("TextButton") or p66:IsA("TextBox")) then
+            p66.TextStrokeColor3 = vu7.Accent
+            local v67 = p66.TextSize
+            if p66.TextScaled then
+                v67 = math.floor(p66.AbsoluteSize.Y / 24 * 18)
+            end
+            if v67 <= 14 then
+                p66.TextStrokeTransparency = 0.65
+            elseif v67 <= 18 then
+                p66.TextStrokeTransparency = 0.45
+            else
+                p66.TextStrokeTransparency = 0.25
+            end
+        end
+    end
+end
+local function vu72(p69)
+    if p69 and (p69:IsA("Frame") or p69:IsA("TextButton")) then
+        p69.BackgroundColor3 = vu65(vu7.Surface, vu7.Accent, 0.1)
+        p69.BackgroundTransparency = math.clamp(vu7.SurfaceTransparency + 0.15, 0, 1)
+        local v70 = p69:FindFirstChild("TitanzBorder")
+        if not v70 then
+            v70 = Instance.new("UIStroke")
+            v70.Name = "TitanzBorder"
+            v70.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+            v70.Parent = p69
+        end
+        v70.Thickness = 1.5
+        v70.Color = vu7.Accent
+        v70.Transparency = 0.35
+        if not p69:FindFirstChild("TitanzShadow") then
+            local v71 = Instance.new("UICorner")
+            v71.Name = "TitanzShadow"
+            v71.CornerRadius = UDim.new(0, 10)
+            v71.Parent = p69
+        end
+    end
+end
+local function vu80(p73, p74)
+    local v75 = Instance.new(p73)
+    local v76, v77, v78 = pairs(p74)
+    while true do
+        local v79
+        v78, v79 = v76(v77, v78)
+        if v78 == nil then
+            break
+        end
+        v75[v78] = v79
+    end
+    vu68(v75)
+    return v75
+end
+local function vu84(p81, p82, p83)
+    vu11:Create(p81, p82, p83):Play()
+end
+local function vu89(p85, p86)
+    if vu34 then
+        local vu87 = vu80("Frame", {
+            Size = UDim2.new(0, 320, 0, 70),
+            Position = UDim2.new(0.5, - 160, 0, - 80),
+            BackgroundColor3 = vu7.Background,
+            BackgroundTransparency = vu7.BackgroundTransparency,
+            BorderSizePixel = 0,
+            Parent = vu34,
+            ZIndex = 100
+        })
+        vu80("UICorner", {
+            CornerRadius = UDim.new(0, 12),
+            Parent = vu87
+        })
+        local v88 = vu80("Frame", {
+            Size = UDim2.new(1, 0, 0, 3),
+            Position = UDim2.new(0, 0, 0, 0),
+            BackgroundColor3 = p86 or vu7.Accent,
+            BorderSizePixel = 0,
+            Parent = vu87
+        })
+        vu80("UICorner", {
+            CornerRadius = UDim.new(1, 0),
+            Parent = v88
+        })
+        vu80("TextLabel", {
+            Size = UDim2.new(1, - 30, 1, - 3),
+            Position = UDim2.new(0, 15, 0, 3),
+            BackgroundTransparency = 1,
+            Text = p85,
+            TextColor3 = vu7.Text,
+            TextSize = 15,
+            Font = Enum.Font.GothamBold,
+            TextWrapped = true,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            Parent = vu87,
+            ZIndex = 101
+        })
+        vu84(vu87, vu61, {
+            Position = UDim2.new(0.5, - 160, 0, 20)
+        })
+        task.delay(3, function()
+            if vu87 and vu87.Parent then
+                vu84(vu87, vu61, {
+                    Position = UDim2.new(0.5, - 160, 0, - 80)
+                })
+                task.wait(0.4)
+                vu87:Destroy()
+            end
+        end)
+    end
+end
+local function vu97()
+    local v90, v91, v92 = pairs(vu1)
+    local v93 = {}
+    while true do
+        local v94
+        v92, v94 = v90(v91, v92)
+        if v92 == nil then
+            break
+        end
+        if typeof(v94) ~= "EnumItem" then
+            v93[v92] = v94
+        else
+            v93[v92] = v94.Name
+        end
+    end
+    local v95, v96 = pcall(vu13.JSONEncode, vu13, v93)
+    if v95 then
+        writefile(vu6, v96)
+    end
+end
+local function v106()
+    if isfile(vu6) then
+        local v98, v99 = pcall(readfile, vu6)
+        if v98 and v99 then
+            local v100, v101 = pcall(vu13.JSONDecode, vu13, v99)
+            if v100 and v101 then
+                local v102, v103, v104 = pairs(v101)
+                while true do
+                    local v105
+                    v104, v105 = v102(v103, v104)
+                    if v104 == nil then
+                        break
+                    end
+                    if v104 == "TELEPORT_KEYBIND" or (v104 == "TOGGLE_GUI_KEYBIND" or (v104 == "INSTANT_CLONER_KEYBIND" or (v104 == "KICK_SELF_KEYBIND" or (v104 == "FLOOR_STEAL_KEYBIND" or v104 == "REJOIN_KEYBIND")))) then
+                        if Enum.KeyCode[v105] then
+                            vu1[v104] = Enum.KeyCode[v105]
+                        end
+                    elseif vu1[v104] ~= nil then
+                        vu1[v104] = v105
+                    end
+                end
+            end
+        else
+            return
+        end
+    else
+        return
+    end
+end
+local function vu109()
+    local v107, v108 = pcall(vu13.JSONEncode, vu13, vu4)
+    if v107 then
+        writefile(vu5, v108)
+    end
+end
+local function v114()
+    if isfile(vu5) then
+        local v110, v111 = pcall(readfile, vu5)
+        if v110 and v111 then
+            local v112, v113 = pcall(vu13.JSONDecode, vu13, v111)
+            if v112 and v113 then
+                vu4 = v113
+            end
+        end
+    else
+        return
+    end
+end
+local function vu120(p115)
+    local v116, v117, v118 = ipairs(vu4)
+    while true do
+        local v119
+        v118, v119 = v116(v117, v118)
+        if v118 == nil then
+            break
+        end
+        if v119:lower() == p115:lower() then
+            return true
+        end
+    end
+    return false
+end
+local function vu126(p121)
+    local v122, v123, v124 = ipairs(vu4)
+    while true do
+        local v125
+        v124, v125 = v122(v123, v124)
+        if v124 == nil then
+            break
+        end
+        if v125:lower() == p121:lower() then
+            if vu89 then
+                vu89("Already in favorites: " .. p121, vu7.Yellow)
+            end
+            return false
+        end
+    end
+    table.insert(vu4, p121)
+    vu109()
+    if vu89 then
+        vu89("\239\191\189\239\191\189 Added to favorites: " .. p121, vu7.Cyan)
+    end
+    return true
+end
+local function vu132(p127)
+    local v128, v129, v130 = ipairs(vu4)
+    while true do
+        local v131
+        v130, v131 = v128(v129, v130)
+        if v130 == nil then
+            break
+        end
+        if v131:lower() == p127:lower() then
+            table.remove(vu4, v130)
+            vu109()
+            if vu89 then
+                vu89("\239\191\189\239\191\189 Removed from favorites: " .. p127, vu7.Red)
+            end
+            return true
+        end
+    end
+    return false
+end
+local function vu138(p133)
+    if 1 >= p133 or p133 > # vu4 then
+        return false
+    end
+    local v134 = vu4
+    local v135 = vu4
+    local v136 = p133 - 1
+    local v137 = vu4[p133 - 1]
+    v135[v136] = vu4[p133]
+    v134[p133] = v137
+    vu109()
+    return true
+end
+local function vu144(p139)
+    if 1 > p139 or p139 >= # vu4 then
+        return false
+    end
+    local v140 = vu4
+    local v141 = vu4
+    local v142 = p139 + 1
+    local v143 = vu4[p139 + 1]
+    v141[v142] = vu4[p139]
+    v140[p139] = v143
+    vu109()
+    return true
+end
+local function vu153()
+    local v145, v146, v147 = ipairs(vu4)
+    while true do
+        local v148
+        v147, v148 = v145(v146, v147)
+        if v147 == nil then
+            break
+        end
+        local v149, v150, v151 = ipairs(vu37)
+        while true do
+            local v152
+            v151, v152 = v149(v150, v151)
+            if v151 == nil then
+                break
+            end
+            if v152.name:lower() == v148:lower() then
+                return v152
+            end
+        end
+    end
+    return nil
+end
+local function vu166()
+    local v154 = vu31
+    local v155 = v154.Character or v154.CharacterAdded:Wait()
+    local v156 = v155:WaitForChild("Humanoid")
+    local v157 = v154:WaitForChild("Backpack"):FindFirstChild("Quantum Cloner") or v155:FindFirstChild("Quantum Cloner")
+    if v157 then
+        if v155:FindFirstChild(v157.Name) ~= v157 then
+            v156:EquipTool(v157)
+        end
+        local v158 = vu12:FindFirstChild("Packages")
+        if v158 then
+            local v159 = v158:FindFirstChild("Net")
+            if v159 then
+                local v160 = v159:FindFirstChild("RE/UseItem")
+                local v161 = v159:FindFirstChild("RE/QuantumCloner/OnTeleport")
+                if v160 and v161 then
+                    v160:FireServer()
+                    v161:FireServer()
+                end
+                local v162, v163, vu164 = pairs(vu8)
+                while true do
+                    local vu165
+                    vu164, vu165 = v162(v163, vu164)
+                    if vu164 == nil then
+                        break
+                    end
+                    pcall(function()
+                        setfflag(tostring(vu164), tostring(vu165))
+                    end)
+                end
+            end
+        else
+            return
+        end
+    else
+        return
+    end
+end
+local function vu167()
+    task.spawn(vu166)
+    vu89("Desync Enabled", vu7.Accent)
+end
+local function vu170(p168)
+    local vu169 = vu44[p168]
+    if vu169 then
+        if vu169.highlight then
+            pcall(function()
+                vu169.highlight:Destroy()
+            end)
+        end
+        if vu169.billboard then
+            pcall(function()
+                vu169.billboard:Destroy()
+            end)
+        end
+        vu44[p168] = nil
+    end
+end
+local function vu174()
+    local v171, v172, v173 = pairs(vu44)
+    while true do
+        v173 = v171(v172, v173)
+        if v173 == nil then
+            break
+        end
+        vu170(v173)
+    end
+    vu46 = nil
+end
+local function vu180(p175)
+    if p175.plot and p175.slot then
+        local v176 = workspace.Plots:FindFirstChild(p175.plot)
+        if v176 then
+            local v177 = v176:FindFirstChild("AnimalPodiums")
+            if v177 then
+                local v178 = v177:FindFirstChild(p175.slot)
+                if v178 then
+                    local v179 = v178:FindFirstChild("Base")
+                    if v179 then
+                        return v179:FindFirstChild("Spawn") or (v179 or v178)
+                    else
+                        return v178
+                    end
+                else
+                    return nil
+                end
+            else
+                return nil
+            end
+        else
+            return nil
+        end
+    else
+        return nil
+    end
+end
+local function vu196()
+    if vu34 then
+        if vu1.ESP_ENABLED then
+            local v181 = {}
+            local v182 = vu37[1]
+            vu46 = v182 and v182.uid or nil
+            local v183, v184, v185 = ipairs(vu37)
+            while true do
+                local v186
+                v185, v186 = v183(v184, v185)
+                if v185 == nil then
+                    break
+                end
+                if v186.uid == vu46 or v186.genValue >= 10000000 then
+                    local v187 = v186.uid
+                    v181[v187] = true
+                    local v188 = vu44[v187]
+                    local v189 = vu180(v186)
+                    if v189 then
+                        if not v188 or v188.part ~= v189 then
+                            if v188 then
+                                vu170(v187)
+                            end
+                            v188 = {
+                                part = v189
+                            }
+                            local v190 = Instance.new("BillboardGui")
+                            v190.Name = "BrainrotESP"
+                            v190.Adornee = v189
+                            v190.AlwaysOnTop = true
+                            v190.Size = UDim2.new(0, 200, 0, 60)
+                            v190.SizeOffset = Vector2.new(0, 0)
+                            v190.StudsOffset = Vector3.new(0, 2.5, 0)
+                            v190.Parent = vu34
+                            local v191 = Instance.new("TextLabel")
+                            v191.Size = UDim2.new(1, 0, 0.5, 0)
+                            v191.Position = UDim2.new(0, 0, 0, 0)
+                            v191.BackgroundTransparency = 1
+                            v191.TextColor3 = Color3.fromRGB(255, 255, 0)
+                            v191.TextScaled = true
+                            v191.Font = Enum.Font.GothamBold
+                            v191.TextStrokeTransparency = 0.2
+                            v191.Parent = v190
+                            vu68(v191)
+                            local v192 = Instance.new("TextLabel")
+                            v192.Size = UDim2.new(1, 0, 0.5, 0)
+                            v192.Position = UDim2.new(0, 0, 0.5, 0)
+                            v192.BackgroundTransparency = 1
+                            v192.TextColor3 = Color3.fromRGB(0, 255, 0)
+                            v192.TextScaled = true
+                            v192.Font = Enum.Font.GothamBold
+                            v192.TextStrokeTransparency = 0.2
+                            v192.Parent = v190
+                            vu68(v192)
+                            v188.billboard = v190
+                            v188.labelName = v191
+                            v188.labelGen = v192
+                            vu44[v187] = v188
+                        end
+                        v188.labelName.Text = v186.name
+                        v188.labelGen.Text = v186.genText
+                    else
+                        if v188 then
+                            vu170(v187)
+                        end
+                        vu44[v187] = nil
+                    end
+                end
+            end
+            local v193, v194, v195 = pairs(vu44)
+            while true do
+                v195 = v193(v194, v195)
+                if v195 == nil then
+                    break
+                end
+                if not v181[v195] then
+                    vu170(v195)
+                end
+            end
+        else
+            vu174()
+        end
+    else
+        return
+    end
+end
+local function vu199(p197)
+    local vu198 = vu45[p197]
+    if vu198 then
+        if vu198.highlightMain then
+            pcall(function()
+                vu198.highlightMain:Destroy()
+            end)
+        end
+        if vu198.highlightSoft then
+            pcall(function()
+                vu198.highlightSoft:Destroy()
+            end)
+        end
+        if vu198.billboard then
+            pcall(function()
+                vu198.billboard:Destroy()
+            end)
+        end
+        vu45[p197] = nil
+    end
+end
+local function vu203()
+    local v200, v201, v202 = pairs(vu45)
+    while true do
+        v202 = v200(v201, v202)
+        if v202 == nil then
+            break
+        end
+        vu199(v202)
+    end
+end
+local function vu212(p204)
+    local v205 = p204.Character
+    if v205 then
+        local v206 = v205:FindFirstChild("HumanoidRootPart") or (v205:FindFirstChild("UpperTorso") or v205.PrimaryPart)
+        if v206 then
+            local v207 = {}
+            local v208 = Instance.new("Highlight")
+            v208.Adornee = v205
+            v208.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            v208.FillTransparency = 1
+            v208.OutlineTransparency = 0
+            v208.OutlineColor = vu58
+            v208.Parent = vu34
+            v207.highlightMain = v208
+            local v209 = Instance.new("Highlight")
+            v209.Adornee = v205
+            v209.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            v209.FillTransparency = 1
+            v209.OutlineTransparency = 0
+            v209.OutlineColor = vu59
+            v209.Parent = vu34
+            v207.highlightSoft = v209
+            local v210 = Instance.new("BillboardGui")
+            v210.Size = UDim2.new(0, 160, 0, 32)
+            v210.Adornee = v206
+            v210.AlwaysOnTop = true
+            v210.StudsOffset = Vector3.new(0, 3.2, 0)
+            v210.Parent = vu34
+            v207.billboard = v210
+            local v211 = Instance.new("TextLabel")
+            v211.Size = UDim2.new(1, 0, 1, 0)
+            v211.BackgroundTransparency = 1
+            v211.TextColor3 = Color3.fromRGB(240, 240, 255)
+            v211.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+            v211.TextStrokeTransparency = 0.4
+            v211.TextScaled = true
+            v211.Font = Enum.Font.GothamBold
+            v211.Text = p204.Name
+            v211.Parent = v210
+            vu68(v211)
+            v207.nameLabel = v211
+            vu45[p204] = v207
+        end
+    else
+        return
+    end
+end
+local function vu228()
+    if vu1.ESP_PLAYERS_ENABLED then
+        local v213 = vu9
+        local v214, v215, v216 = ipairs(v213:GetPlayers())
+        while true do
+            local v217
+            v216, v217 = v214(v215, v216)
+            if v216 == nil then
+                break
+            end
+            if v217 ~= vu31 and not vu45[v217] then
+                vu212(v217)
+            end
+        end
+        local v218 = vu31.Character
+        local v219 = not v218 or v218:FindFirstChild("HumanoidRootPart") or (v218:FindFirstChild("UpperTorso") or v218.PrimaryPart)
+        local v220, v221, v222 = pairs(vu45)
+        while true do
+            local v223
+            v222, v223 = v220(v221, v222)
+            if v222 == nil then
+                break
+            end
+            local v224 = v222.Character
+            local v225 = not v224 or v224:FindFirstChild("HumanoidRootPart") or (v224:FindFirstChild("UpperTorso") or v224.PrimaryPart)
+            if v224 and (v225 and v219) then
+                local v226 = (v219.Position - v225.Position).Magnitude
+                local v227 = math.floor(v226 + 0.5)
+                if v223.nameLabel then
+                    v223.nameLabel.Text = string.format("%s [%dm]", v222.Name, v227)
+                end
+            else
+                vu199(v222)
+            end
+        end
+    else
+        vu203()
+    end
+end
+local function v229()
+    if vu1.ESP_PLAYERS_ENABLED then
+        vu228()
+    end
+end
+local function vu231()
+    local v230 = vu31.Character
+    if v230 then
+        return v230:FindFirstChild("HumanoidRootPart") or v230:FindFirstChild("UpperTorso")
+    end
+end
+local function vu233()
+    if vu51 then
+        vu51:Destroy()
+    end
+    vu51 = Instance.new("Part")
+    vu51.Size = Vector3.new(6, 1, 6)
+    vu51.Anchored = true
+    vu51.CanCollide = true
+    vu51.Transparency = 1
+    vu51.Parent = workspace
+    task.spawn(function()
+        while vu1.FLOOR_STEAL_ENABLED and vu51 do
+            local v232 = vu231()
+            if v232 then
+                vu51.Position = v232.Position - Vector3.new(0, 3, 0)
+            end
+            task.wait(0.05)
+        end
+    end)
+end
+local function vu234()
+    if vu51 then
+        vu51:Destroy()
+        vu51 = nil
+    end
+end
+local function vu238(p235)
+    if not p235:IsA("BasePart") then
+        return false
+    end
+    local v236 = p235.Name:lower()
+    local v237 = p235.Parent and (p235.Parent.Name:lower() or "") or ""
+    return v236:find("base") or v237:find("base")
+end
+local function vu245()
+    if vu1.INVISIBLE_BASE_WALLS_ENABLED then
+        local v239 = workspace:FindFirstChild("Plots")
+        if v239 then
+            if # v239:GetChildren() ~= 0 then
+                if not vu52 then
+                    vu52 = true
+                    local v240, v241, v242 = ipairs(workspace:GetDescendants())
+                    while true do
+                        local v243
+                        v242, v243 = v240(v241, v242)
+                        if v242 == nil then
+                            break
+                        end
+                        if v243:IsA("BasePart") and (v243.Anchored and (v243.CanCollide and vu238(v243))) then
+                            vu53[v243] = v243.LocalTransparencyModifier
+                            v243.LocalTransparencyModifier = 0.85
+                        end
+                    end
+                    workspace.DescendantAdded:Connect(function(p244)
+                        if vu1.INVISIBLE_BASE_WALLS_ENABLED and vu238(p244) then
+                            vu53[p244] = p244.LocalTransparencyModifier
+                            p244.LocalTransparencyModifier = 0.85
+                        end
+                    end)
+                end
+            else
+                return
+            end
+        else
+            return
+        end
+    else
+        return
+    end
+end
+local function vu246()
+    vu1.INVISIBLE_BASE_WALLS_ENABLED = true
+    task.spawn(function()
+        for _ = 1, 20 do
+            vu245()
+            if vu52 then
+                return
+            end
+            task.wait(0.5)
+        end
+    end)
+end
+local function vu251()
+    vu1.INVISIBLE_BASE_WALLS_ENABLED = false
+    vu52 = false
+    local v247, v248, v249 = pairs(vu53)
+    while true do
+        local v250
+        v249, v250 = v247(v248, v249)
+        if v249 == nil then
+            break
+        end
+        if v249 then
+            v249.LocalTransparencyModifier = v250
+        end
+    end
+    vu53 = {}
+end
+local function vu264(p252)
+    if not p252 then
+        return nil
+    end
+    local v253 = workspace.Plots:FindFirstChild(p252.plot)
+    if not v253 then
+        return nil
+    end
+    local v254 = v253:FindFirstChild("AnimalPodiums")
+    if not v254 then
+        return nil
+    end
+    local v255 = v254:FindFirstChild(p252.slot)
+    if not v255 then
+        return nil
+    end
+    local v256 = v255:FindFirstChild("Base")
+    if not v256 then
+        return nil
+    end
+    local v257 = v256:FindFirstChild("Spawn")
+    if not v257 then
+        return nil
+    end
+    local v258 = v257:FindFirstChild("PromptAttachment")
+    if not v258 then
+        return nil
+    end
+    local v259, v260, v261 = ipairs(v258:GetChildren())
+    while true do
+        local v262
+        v261, v262 = v259(v260, v261)
+        if v261 == nil then
+            break
+        end
+        if v262:IsA("ProximityPrompt") and v262.Enabled then
+            local v263 = v262:GetAttribute("State")
+            if v263 == "Steal" or (v263 == "StealAnimal" or (v263 == "StealPlotAnimal" or v263 == nil)) then
+                return v262
+            end
+        end
+    end
+    return nil
+end
+local function vu279(p265)
+    if not vu54[p265] then
+        local v266 = {
+            holdCallbacks = {},
+            triggerCallbacks = {},
+            ready = true
+        }
+        local v267, v268 = pcall(getconnections, p265.PromptButtonHoldBegan)
+        if v267 and type(v268) == "table" then
+            local v269, v270, v271 = ipairs(v268)
+            while true do
+                local v272
+                v271, v272 = v269(v270, v271)
+                if v271 == nil then
+                    break
+                end
+                if type(v272.Function) == "function" then
+                    table.insert(v266.holdCallbacks, v272.Function)
+                end
+            end
+        end
+        local v273, v274 = pcall(getconnections, p265.Triggered)
+        if v273 and type(v274) == "table" then
+            local v275, v276, v277 = ipairs(v274)
+            while true do
+                local v278
+                v277, v278 = v275(v276, v277)
+                if v277 == nil then
+                    break
+                end
+                if type(v278.Function) == "function" then
+                    table.insert(v266.triggerCallbacks, v278.Function)
+                end
+            end
+        end
+        if # v266.holdCallbacks > 0 or # v266.triggerCallbacks > 0 then
+            vu54[p265] = v266
+        end
+    end
+end
+local function vu285(p280)
+    local v281, v282, v283 = ipairs(p280)
+    while true do
+        local v284
+        v283, v284 = v281(v282, v283)
+        if v283 == nil then
+            break
+        end
+        task.spawn(v284)
+    end
+end
+local function vu288(p286)
+    local vu287 = vu54[p286]
+    if not (vu287 and vu287.ready) then
+        return false
+    end
+    vu287.ready = false
+    if # vu287.holdCallbacks > 0 then
+        vu285(vu287.holdCallbacks)
+    end
+    task.wait(1.5)
+    if # vu287.triggerCallbacks > 0 then
+        vu285(vu287.triggerCallbacks)
+    end
+    task.delay(0.05, function()
+        vu287.ready = true
+    end)
+    return true
+end
+local function vu292(p289)
+    local v290 = vu231()
+    if v290 then
+        local v291 = p289.Parent
+        if v291 and v291:IsA("Attachment") then
+            return (v291.WorldPosition - v290.Position).Magnitude <= vu2
+        else
+            return false
+        end
+    else
+        return false
+    end
+end
+local function vu295(p293)
+    local v294 = tick()
+    if v294 - vu56 < vu57 then
+        return false
+    end
+    if not (p293 and p293.Enabled) then
+        return false
+    end
+    if not vu292(p293) then
+        return false
+    end
+    vu279(p293)
+    if not vu54[p293] then
+        return false
+    end
+    vu56 = v294
+    return vu288(p293)
+end
+local function v297()
+    while task.wait() do
+        local v296 = vu1.AUTO_STEAL_ENABLED and not (vu55 and vu55.Enabled) and (vu42 and vu264(vu42))
+        if v296 then
+            vu295(v296)
+        end
+    end
+end
+local vu298 = {}
+local vu299 = {}
+local function vu302(p300)
+    local v301 = task.spawn(p300)
+    vu299[# vu299 + 1] = v301
+end
+function vu298.Enable()
+    local vu303 = {
+        STREAMING_BOOST = true,
+        PRELOAD_WORLD_PARTS = true,
+        KILL_LIGHT_EFFECTS = true,
+        REMOVE_SHADOWS = true,
+        TWEAK_TERRAIN_WATER = true,
+        LIMIT_COLLISION_FID = true,
+        GUI_OPTIMIZER = true,
+        HEARTBEAT_STABILIZER = true,
+        MEMORY_STABILIZER = true,
+        NETWORK_SMOOTHER = true,
+        AUTO_FPS_UNCAP = true,
+        FOCUS_3D_TOGGLE = true
+    }
+    local vu304 = game:GetService("ContentProvider")
+    local vu305 = game:GetService("Stats")
+    if vu303.STREAMING_BOOST then
+        pcall(function()
+            workspace.StreamingEnabled = false
+            workspace.StreamingMinRadius = math.huge
+            workspace.StreamingTargetRadius = math.huge
+        end)
+    end
+    if vu303.PRELOAD_WORLD_PARTS then
+        vu302(function()
+            local v306, v307, v308 = ipairs(workspace:GetDescendants())
+            local vu309 = {}
+            while true do
+                local v310
+                v308, v310 = v306(v307, v308)
+                if v308 == nil then
+                    break
+                end
+                if v310:IsA("BasePart") or v310:IsA("MeshPart") then
+                    vu309[# vu309 + 1] = v310
+                    if # vu309 >= 40000 then
+                        break
+                    end
+                end
+            end
+            pcall(function()
+                vu304:PreloadAsync(vu309)
+            end)
+        end)
+    end
+    if vu303.KILL_LIGHT_EFFECTS then
+        pcall(function()
+            local v311 = vu17
+            local v312, v313, v314 = ipairs(v311:GetChildren())
+            while true do
+                local v315
+                v314, v315 = v312(v313, v314)
+                if v314 == nil then
+                    break
+                end
+                if v315:IsA("BlurEffect") or (v315:IsA("SunRaysEffect") or (v315:IsA("DepthOfFieldEffect") or (v315:IsA("BloomEffect") or v315:IsA("ColorCorrectionEffect")))) then
+                    v315.Enabled = false
+                end
+            end
+        end)
+    end
+    pcall(function()
+        vu17.Brightness = 1
+        vu17.FogEnd = 1000000
+        vu17.GlobalShadows = not vu303.REMOVE_SHADOWS
+    end)
+    local function v321(p316)
+        if vu303.REMOVE_SHADOWS then
+            local v317, v318, v319 = ipairs(p316:GetDescendants())
+            while true do
+                local v320
+                v319, v320 = v317(v318, v319)
+                if v319 == nil then
+                    break
+                end
+                if v320:IsA("BasePart") then
+                    v320.CastShadow = false
+                end
+            end
+        end
+    end
+    vu31.CharacterAdded:Connect(v321)
+    if vu31.Character then
+        v321(vu31.Character)
+    end
+    if vu303.REMOVE_SHADOWS or vu303.LIMIT_COLLISION_FID then
+        vu302(function()
+            while true do
+                task.wait(3)
+                local v322, v323, v324 = ipairs(workspace:GetDescendants())
+                while true do
+                    local v325
+                    v324, v325 = v322(v323, v324)
+                    if v324 == nil then
+                        break
+                    end
+                    if vu303.REMOVE_SHADOWS and v325:IsA("BasePart") then
+                        v325.CastShadow = false
+                    end
+                    if vu303.LIMIT_COLLISION_FID and (v325:IsA("MeshPart") or v325:IsA("UnionOperation")) then
+                        v325.CollisionFidelity = Enum.CollisionFidelity.Box
+                    end
+                end
+            end
+        end)
+    end
+    if vu303.TWEAK_TERRAIN_WATER then
+        vu302(function()
+            while true do
+                repeat
+                    task.wait(4)
+                    local v326 = workspace:FindFirstChildOfClass("Terrain")
+                until v326
+                v326.WaterWaveSize = 0
+                v326.WaterWaveSpeed = 0
+                v326.WaterTransparency = 1
+            end
+        end)
+    end
+    pcall(function()
+        settings().Physics.AllowSleep = true
+        settings().Physics.PhysicsEnvironmentalThrottle = Enum.EnviromentalPhysicsThrottle.Disabled
+        settings().Physics.ThrottleAdjustTime = 0
+    end)
+    if vu303.HEARTBEAT_STABILIZER then
+        vu302(function()
+            while true do
+                vu14.Heartbeat:Wait()
+                task.wait(0.0001)
+            end
+        end)
+    end
+    if vu303.AUTO_FPS_UNCAP then
+        pcall(function()
+            setfpscap(60)
+        end)
+    end
+    if vu303.FOCUS_3D_TOGGLE then
+        vu302(function()
+            vu10.WindowFocused:Connect(function()
+                vu14:Set3dRenderingEnabled(true)
+            end)
+            vu10.WindowFocusReleased:Connect(function()
+                vu14:Set3dRenderingEnabled(false)
+            end)
+        end)
+    end
+    if vu303.MEMORY_STABILIZER then
+        vu302(function()
+            while true do
+                task.wait(6)
+                pcall(function()
+                    collectgarbage("collect")
+                end)
+            end
+        end)
+    end
+    if vu303.NETWORK_SMOOTHER then
+        pcall(function()
+            game:GetService("NetworkClient"):SetOutgoingKBPSLimit(999999)
+        end)
+        vu302(function()
+            while true do
+                repeat
+                    task.wait(0.35)
+                    local vu327 = vu305.Network.ServerStatsItem["Data Ping"]
+                until vu327
+                pcall(function()
+                    vu327:GetValue()
+                end)
+            end
+        end)
+    end
+    if vu303.GUI_OPTIMIZER then
+        vu302(function()
+            while true do
+                task.wait(1.5)
+                local v328, v329, v330 = ipairs(vu31.PlayerGui:GetDescendants())
+                while true do
+                    local v331
+                    v330, v331 = v328(v329, v330)
+                    if v330 == nil then
+                        break
+                    end
+                    if v331:IsA("ImageLabel") or v331:IsA("ImageButton") then
+                        v331.ScaleType = Enum.ScaleType.Fit
+                    elseif v331:IsA("TextLabel") or v331:IsA("TextBox") then
+                        v331.RichText = false
+                    end
+                end
+            end
+        end)
+    end
+end
+function vu298.Disable()
+    local v332, v333, v334 = ipairs(vu299)
+    while true do
+        local vu335
+        v334, vu335 = v332(v333, v334)
+        if v334 == nil then
+            break
+        end
+        pcall(function()
+            task.cancel(vu335)
+        end)
+    end
+    vu299 = {}
+    pcall(function()
+        workspace.StreamingEnabled = true
+        settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+        vu14:Set3dRenderingEnabled(true)
+    end)
+end
+local vu336 = {}
+local vu337 = false
+local vu338 = {}
+local function vu344(p339)
+    if p339 then
+        if vu1.ANTI_LAG_ENABLED then
+            local v340, v341, v342 = ipairs(p339:GetDescendants())
+            while true do
+                local vu343
+                v342, vu343 = v340(v341, v342)
+                if v342 == nil then
+                    break
+                end
+                if vu343:IsA("Accessory") or (vu343:IsA("SpecialMesh") or (vu343:IsA("ParticleEmitter") or (vu343:IsA("Beam") or (vu343:IsA("Trail") or vu343:IsA("Highlight"))))) then
+                    pcall(function()
+                        vu343:Destroy()
+                    end)
+                end
+            end
+        end
+    else
+        return
+    end
+end
+local function vu350(p345)
+    if p345 then
+        local v346, v347, v348 = ipairs(p345:GetChildren())
+        while true do
+            local vu349
+            v348, vu349 = v346(v347, v348)
+            if v348 == nil then
+                break
+            end
+            if vu349:IsA("Accessory") or (vu349:IsA("Hat") or (vu349:IsA("CharacterMesh") or (vu349:IsA("Shirt") or (vu349:IsA("Pants") or (vu349:IsA("ShirtGraphic") or (vu349:IsA("BodyColors") or vu349.ClassName == "LayeredClothing")))))) then
+                pcall(function()
+                    vu349:Destroy()
+                end)
+            end
+        end
+    end
+end
+local function vu355()
+    local v351, v352, v353 = ipairs(vu338)
+    while true do
+        local v354
+        v353, v354 = v351(v352, v353)
+        if v353 == nil then
+            break
+        end
+        if typeof(v354) == "RBXScriptConnection" then
+            v354:Disconnect()
+        end
+    end
+    vu338 = {}
+end
+function vu336.Enable()
+    if not vu337 then
+        vu337 = true
+        local v356 = vu9
+        local v357, v358, v359 = ipairs(v356:GetPlayers())
+        while true do
+            local v360
+            v359, v360 = v357(v358, v359)
+            if v359 == nil then
+                break
+            end
+            if v360.Character then
+                vu350(v360.Character)
+                vu344(v360.Character)
+            end
+        end
+        table.insert(vu338, vu9.PlayerAdded:Connect(function(p361)
+            table.insert(vu338, p361.CharacterAdded:Connect(function(p362)
+                if vu337 then
+                    vu350(p362)
+                    vu344(p362)
+                end
+            end))
+            if p361.Character then
+                vu350(p361.Character)
+                vu344(p361.Character)
+            end
+        end))
+        local v363 = vu9
+        local v364, v365, v366 = ipairs(v363:GetPlayers())
+        while true do
+            local v367
+            v366, v367 = v364(v365, v366)
+            if v366 == nil then
+                break
+            end
+            if v367.Character then
+                vu350(v367.Character)
+                vu344(v367.Character)
+            end
+            table.insert(vu338, v367.CharacterAdded:Connect(function(p368)
+                if vu337 and vu1.ANTI_LAG_ENABLED then
+                    vu350(p368)
+                    vu344(p368)
+                end
+            end))
+        end
+        table.insert(vu338, vu14.Heartbeat:Connect(function()
+            if vu337 and vu1.ANTI_LAG_ENABLED then
+                local v369 = vu9
+                local v370, v371, v372 = ipairs(v369:GetPlayers())
+                while true do
+                    local v373
+                    v372, v373 = v370(v371, v372)
+                    if v372 == nil then
+                        break
+                    end
+                    vu350(v373.Character)
+                    vu344(v373.Character)
+                end
+            end
+        end))
+        vu89("Anti-Lag Enabled (cleaning hats / particles / lights)", vu7.Success)
+    end
+end
+function vu336.Disable()
+    if vu337 then
+        vu337 = false
+        vu355()
+        vu89("Anti-Lag Disabled", vu7.Red)
+    end
+end
+local vu379 = {
+    activeCount = 0,
+    conn = nil,
+    forcedFOV = 70,
+    Start = function(pu374)
+        if not pu374.conn then
+            pu374.conn = vu14.RenderStepped:Connect(function()
+                local v375 = workspace.CurrentCamera
+                if v375 and v375.FieldOfView ~= pu374.forcedFOV then
+                    v375.FieldOfView = pu374.forcedFOV
+                end
+            end)
+        end
+    end,
+    Stop = function(p376)
+        if p376.conn then
+            p376.conn:Disconnect()
+            p376.conn = nil
+        end
+    end,
+    Push = function(p377)
+        p377.activeCount = p377.activeCount + 1
+        p377:Start()
+    end,
+    Pop = function(p378)
+        if p378.activeCount > 0 then
+            p378.activeCount = p378.activeCount - 1
+        end
+        if p378.activeCount == 0 then
+            p378:Stop()
+        end
+    end
+}
+local vu380 = {}
+local vu381 = false
+local vu382 = {}
+local vu383 = {
+    Blue = true,
+    DiscoEffect = true,
+    BeeBlur = true,
+    ColorCorrection = true
+}
+local function vu385(pu384)
+    if pu384 and pu384.Parent then
+        if vu383[pu384.Name] then
+            pcall(function()
+                pu384:Destroy()
+            end)
+        end
+    end
+end
+local function vu390()
+    local v386, v387, v388 = ipairs(vu382)
+    while true do
+        local v389
+        v388, v389 = v386(v387, v388)
+        if v388 == nil then
+            break
+        end
+        if typeof(v389) == "RBXScriptConnection" then
+            v389:Disconnect()
+        end
+    end
+    vu382 = {}
+end
+function vu380.Enable()
+    if not vu381 then
+        vu381 = true
+        local v391 = vu17
+        local v392, v393, v394 = ipairs(v391:GetDescendants())
+        while true do
+            local v395
+            v394, v395 = v392(v393, v394)
+            if v394 == nil then
+                break
+            end
+            vu385(v395)
+        end
+        table.insert(vu382, vu17.DescendantAdded:Connect(function(p396)
+            if vu381 and vu1.ANTI_BEE_DISCO_ENABLED then
+                vu385(p396)
+            end
+        end))
+        vu89("Anti-Bee & Anti-Disco Enabled", vu7.Success)
+        vu379:Push()
+    end
+end
+function vu380.Disable()
+    if vu381 then
+        vu381 = false
+        vu390()
+        vu89("Anti-Bee & Anti-Disco Disabled", vu7.Red)
+        vu379:Pop()
+    end
+end
+local vu397 = {}
+local vu398 = nil
+local vu399 = nil
+local vu400 = nil
+local vu401 = nil
+local vu402 = nil
+local vu403 = false
+local vu404 = nil
+local vu405 = nil
+local vu406 = false
+local vu407 = nil
+local vu408 = nil
+local vu409 = nil
+local function vu413()
+    local v410 = vu31.Character
+    if not v410 then
+        return nil
+    end
+    local v411 = v410:FindFirstChildOfClass("Humanoid")
+    local v412 = v410:FindFirstChild("HumanoidRootPart") or v410.PrimaryPart
+    if not (v411 and v412) then
+        return nil
+    end
+    vu409 = v412
+    vu408 = v411
+    vu407 = v410
+    return v410, v411, v412
+end
+local function vu416(p414)
+    if not p414 then
+        return false
+    end
+    local v415 = p414:GetState()
+    return v415 == Enum.HumanoidStateType.Physics or (v415 == Enum.HumanoidStateType.Ragdoll or v415 == Enum.HumanoidStateType.FallingDown)
+end
+local function vu418()
+    local v417 = vu31:GetAttribute("RagdollEndTime")
+    if v417 then
+        return v417 - workspace:GetServerTimeNow() > 0
+    else
+        return false
+    end
+end
+local function vu419()
+    pcall(function()
+        vu31:SetAttribute("RagdollEndTime", (workspace:GetServerTimeNow()))
+    end)
+end
+local function vu421(p420)
+    return vu416(p420) or vu418()
+end
+local function vu422()
+    if vu399 then
+        vu399:Disconnect()
+        vu399 = nil
+    end
+    if vu400 then
+        vu400:Disconnect()
+        vu400 = nil
+    end
+    if vu401 then
+        vu401:Disconnect()
+        vu401 = nil
+    end
+    if vu402 then
+        vu402:Disconnect()
+        vu402 = nil
+    end
+end
+local function vu431(p423, p424, p425)
+    if p423 and p425 then
+        local v426, v427, v428 = ipairs(p423:GetDescendants())
+        local v429 = false
+        while true do
+            local v430
+            v428, v430 = v426(v427, v428)
+            if v428 == nil then
+                break
+            end
+            if v430:IsA("BallSocketConstraint") or v430:IsA("Attachment") and v430.Name:find("RagdollAttachment") then
+                v430:Destroy()
+                v429 = true
+            end
+        end
+        if v429 then
+            vu419()
+            if p424.Health > 0 then
+                p424:ChangeState(Enum.HumanoidStateType.Running)
+            end
+            p425.Anchored = false
+            p425.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+            p425.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+        end
+    end
+end
+local function vu434()
+    if not vu402 then
+        vu402 = vu14.RenderStepped:Connect(function()
+            if vu398 == "v1" then
+                local _, v432 = vu413()
+                if v432 then
+                    local v433 = workspace.CurrentCamera
+                    if v433 and v433.CameraSubject ~= v432 then
+                        v433.CameraSubject = v432
+                    end
+                end
+            else
+                return
+            end
+        end)
+    end
+end
+local function vu440()
+    if not vu399 then
+        vu399 = vu14.Heartbeat:Connect(function()
+            if vu398 then
+                local v435, v436, v437 = vu413()
+                if v435 and (v436 and v437) then
+                    local v438 = vu421(v436)
+                    if vu398 ~= "v1" then
+                        if vu398 == "v2" then
+                            if v438 and not vu403 then
+                                vu403 = true
+                                vu404 = v436.WalkSpeed
+                                vu405 = v436.JumpPower
+                                v436.WalkSpeed = 0
+                                v436.JumpPower = 0
+                                v437.Anchored = true
+                                v437.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                                v437.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+                            elseif v438 and vu403 then
+                                v437.Anchored = true
+                                v437.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                                v437.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+                                v436.WalkSpeed = 0
+                                v436.JumpPower = 0
+                            elseif not v438 and vu403 then
+                                vu403 = false
+                                v437.Anchored = false
+                                v437.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                                v437.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+                                if vu404 then
+                                    v436.WalkSpeed = vu404
+                                end
+                                if vu405 then
+                                    v436.JumpPower = vu405
+                                end
+                                vu404 = nil
+                                vu405 = nil
+                            end
+                        end
+                    else
+                        if v438 then
+                            vu419()
+                            local v439 = v436:GetState()
+                            if v439 == Enum.HumanoidStateType.Physics or (v439 == Enum.HumanoidStateType.Ragdoll or v439 == Enum.HumanoidStateType.FallingDown) then
+                                v436:ChangeState(Enum.HumanoidStateType.Running)
+                            end
+                            if not vu406 then
+                                vu406 = true
+                                vu431(v435, v436, v437)
+                            end
+                        else
+                            vu406 = false
+                        end
+                        if vu403 then
+                            v437.Anchored = false
+                            if vu404 then
+                                v436.WalkSpeed = vu404
+                            end
+                            if vu405 then
+                                v436.JumpPower = vu405
+                            end
+                            vu403 = false
+                            vu404 = nil
+                            vu405 = nil
+                        end
+                    end
+                else
+                    vu403 = false
+                    vu406 = false
+                end
+            else
+                return
+            end
+        end)
+    end
+end
+function vu397.Enable(p441)
+    if p441 == "v1" or p441 == "v2" then
+        if vu398 ~= p441 then
+            vu397.Disable()
+            vu398 = p441
+            vu406 = false
+            vu440()
+            if p441 == "v1" then
+                vu434()
+                vu89("Anti-Ragdoll v1 (Moveable) Enabled", vu7.Success)
+            else
+                if vu402 then
+                    vu402:Disconnect()
+                    vu402 = nil
+                end
+                vu89("Anti-Ragdoll v2 (Freeze Only) Enabled", vu7.Success)
+            end
+        end
+    else
+        return
+    end
+end
+function vu397.Disable()
+    if vu398 then
+        local _, v442, v443 = vu413()
+        if v443 then
+            v443.Anchored = false
+            v443.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+            v443.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+        end
+        if v442 then
+            if vu404 then
+                v442.WalkSpeed = vu404
+            end
+            if vu405 then
+                v442.JumpPower = vu405
+            end
+        end
+        vu404 = nil
+        vu405 = nil
+        vu403 = false
+        vu406 = false
+        vu398 = nil
+        vu422()
+        vu89("Anti-Ragdoll Disabled", vu7.Red)
+    end
+end
+local function vu459(p444)
+    if not p444 then
+        return nil
+    end
+    local vu445 = math.huge
+    local vu446 = math.huge
+    local vu447 = math.huge
+    local vu448 = - math.huge
+    local vu449 = - math.huge
+    local vu450 = - math.huge
+    local vu451 = false
+    local function vu458(p452)
+        local v453, v454, v455 = ipairs(p452:GetChildren())
+        while true do
+            local v456
+            v455, v456 = v453(v454, v455)
+            if v455 == nil then
+                break
+            end
+            if v456:IsA("BasePart") then
+                vu451 = true
+                local v457 = v456.Position
+                if v457.X < vu445 then
+                    vu445 = v457.X
+                end
+                if v457.Y < vu446 then
+                    vu446 = v457.Y
+                end
+                if v457.Z < vu447 then
+                    vu447 = v457.Z
+                end
+                if vu448 < v457.X then
+                    vu448 = v457.X
+                end
+                if vu449 < v457.Y then
+                    vu449 = v457.Y
+                end
+                if vu450 < v457.Z then
+                    vu450 = v457.Z
+                end
+            else
+                vu458(v456)
+            end
+        end
+    end
+    vu458(p444)
+    return vu451 and {
+        center = Vector3.new((vu445 + vu448) * 0.5, (vu446 + vu449) * 0.5, (vu447 + vu450) * 0.5),
+        halfSize = Vector3.new((vu448 - vu445) * 0.5, (vu449 - vu446) * 0.5, (vu450 - vu447) * 0.5),
+        minX = vu445,
+        maxX = vu448,
+        minZ = vu447,
+        maxZ = vu450
+    } or nil
+end
+local function vu476(p460, p461, p462)
+    local v463 = p460:FindFirstChild("Decorations")
+    if not v463 then
+        return p461
+    end
+    local v464 = v463:FindFirstChild("Side 3")
+    if not v464 then
+        return p461
+    end
+    local v465 = vu459(v464)
+    if not v465 then
+        return p461
+    end
+    local v466 = v465.center
+    local v467 = v465.halfSize
+    local v468 = 4
+    local v469 = p461 - v466
+    if math.abs(v469.X) > v467.X or math.abs(v469.Z) > v467.Z then
+        return p461
+    end
+    if p462 then
+        v469 = p462 - v466 or v469
+    end
+    local v470 = Vector3.new(v469.X, 0, v469.Z)
+    if v470.Magnitude < 0.001 then
+        v470 = Vector3.new(0, 0, 1)
+    end
+    local v471 = v470.Unit
+    local v472 = math.huge
+    local v473 = math.huge
+    if v471.X ~= 0 then
+        v472 = (v471.X > 0 and v467.X or - v467.X) / v471.X
+    end
+    if v471.Z ~= 0 then
+        v473 = (v471.Z > 0 and v467.Z or - v467.Z) / v471.Z
+    end
+    local v474 = math.min(v472, v473)
+    if v474 == math.huge then
+        return p461
+    end
+    local v475 = v466 + v471 * (v474 + v468)
+    return Vector3.new(v475.X, p461.Y, v475.Z)
+end
+local function vu503(p477, p478)
+    if p477 and p478 then
+        local v479 = p477.CFrame
+        local v480 = p477.Size
+        local v481 = v480.X / 2
+        local v482 = v480.Z / 2
+        local v483 = p477.Position
+        local v484 = v483 + Vector3.new(0, 50, 0)
+        local v485 = Vector3.new(0, - 200, 0)
+        local v486 = RaycastParams.new()
+        v486.FilterDescendantsInstances = {
+            workspace.Map
+        }
+        v486.FilterType = Enum.RaycastFilterType.Whitelist
+        local v487 = workspace:Raycast(v484, v485, v486)
+        if v487 then
+            v483 = v487.Position or v483
+        end
+        local v488 = Vector3.new(v483.X, p478.Y, v483.Z)
+        local v489 = v479:PointToObjectSpace(p478)
+        local v490 = v482 - v489.Z
+        local v491 = v489.Z + v482
+        local v492 = v481 - v489.X
+        local v493 = v489.X + v481
+        local v494 = math.abs(v490)
+        local v495 = math.abs(v491)
+        local v496 = math.abs(v492)
+        local v497 = math.abs(v493)
+        local v498
+        if v495 < v494 then
+            v498 = "South"
+        else
+            v495 = v494
+            v498 = "North"
+        end
+        if v496 < v495 then
+            v498 = "East"
+        else
+            v496 = v495
+        end
+        local v499 = v497 < v496 and "West" or v498
+        local v500
+        if v499 == "North" then
+            v500 = Vector3.new(v489.X, 0, v482)
+        elseif v499 == "South" then
+            v500 = Vector3.new(v489.X, 0, - v482)
+        elseif v499 == "East" then
+            v500 = Vector3.new(v481, 0, v489.Z)
+        else
+            v500 = Vector3.new(- v481, 0, v489.Z)
+        end
+        local v501 = v479:PointToWorldSpace(v500)
+        local v502 = Vector3.new(v501.X, p478.Y, v501.Z)
+        if (p478 - v502).Magnitude > vu3 then
+            return v488
+        else
+            return v502
+        end
+    else
+        return nil
+    end
+end
+local function vu534(p504)
+    local v505 = vu31.Character
+    if not (v505 and v505:FindFirstChild("HumanoidRootPart")) then
+        vu89("\239\191\189\239\191\189\239\184\143 Character not found!", Color3.fromRGB(200, 100, 50))
+        return false
+    end
+    local v506 = v505:FindFirstChild("Humanoid")
+    if not v506 then
+        return false
+    end
+    local v507 = v505.HumanoidRootPart
+    local _ = vu31.Backpack
+    local v508 = vu31.Backpack:FindFirstChild("Flying Carpet")
+    if v508 then
+        v506:EquipTool(v508)
+        task.wait()
+    end
+    local v509 = workspace.Plots:FindFirstChild(p504.plot)
+    if not v509 then
+        vu89("\239\191\189\239\191\189\239\184\143 Plot not found!", Color3.fromRGB(200, 100, 50))
+        return false
+    end
+    local v510 = v509:FindFirstChild("AnimalPodiums")
+    local v511
+    if v510 then
+        v511 = v510:FindFirstChild(p504.slot) or nil
+    else
+        v511 = nil
+    end
+    local v512 = Vector3.new(0, 10, 0)
+    local vu513 = {}
+    local function vu519(p514)
+        local v515, v516, v517 = ipairs(p514:GetChildren())
+        while true do
+            local v518
+            v517, v518 = v515(v516, v517)
+            if v517 == nil then
+                break
+            end
+            if v518:IsA("BasePart") then
+                table.insert(vu513, v518)
+            else
+                vu519(v518)
+            end
+        end
+    end
+    if v511 then
+        vu519(v511)
+    end
+    if # vu513 <= 0 then
+        local v520 = v509:FindFirstChild("Spawn")
+        if v520 and v520:IsA("BasePart") then
+            v512 = Vector3.new(v520.Position.X, v512.Y, v520.Position.Z)
+        else
+            local v521 = v509:FindFirstChildWhichIsA("BasePart")
+            if v521 then
+                v512 = Vector3.new(v521.Position.X, v512.Y, v521.Position.Z)
+            end
+        end
+    else
+        local v522 = math.huge
+        local v523 = v507.Position
+        local v524, v525, v526 = ipairs(vu513)
+        local v527 = nil
+        while true do
+            local v528
+            v526, v528 = v524(v525, v526)
+            if v526 == nil then
+                break
+            end
+            local v529 = (v528.Position - v523).Magnitude
+            if v529 < v522 then
+                v527 = v528
+                v522 = v529
+            end
+        end
+        if v527 then
+            v512 = v527.Position
+        end
+    end
+    local v530 = v512.Y > 10
+    if not vu1.SAFE_TELEPORT and (v530 and (v507 and v506)) then
+        v506:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait()
+        if v506:GetState() == Enum.HumanoidStateType.Jumping or v506:GetState() == Enum.HumanoidStateType.Freefall then
+            v507.Velocity = Vector3.new(0, 200, 0)
+        end
+        task.wait(0.2)
+    end
+    if vu1.SAFE_TELEPORT then
+        local v531 = workspace.Map:FindFirstChild("Carpet")
+        local v532 = v507 and (v506 and (v531 and v531:IsA("BasePart"))) and vu503(v531, v507.Position)
+        if v532 then
+            v507.CFrame = CFrame.new(v532)
+            task.wait(0.1)
+            if v530 then
+                v506:ChangeState(Enum.HumanoidStateType.Jumping)
+                task.wait()
+                if v506:GetState() == Enum.HumanoidStateType.Jumping or v506:GetState() == Enum.HumanoidStateType.Freefall then
+                    v507.Velocity = Vector3.new(0, 200, 0)
+                end
+                task.wait(0.2)
+            end
+        end
+    end
+    if v530 then
+        v512 = Vector3.new(v512.X, 20, v512.Z)
+    end
+    local v533 = vu476(v509, v512, v507.Position)
+    v506.PlatformStand = true
+    v507.CFrame = CFrame.new(v533)
+    task.wait(0.05)
+    v506.PlatformStand = false
+    vu89(string.format("\239\191\189\239\191\189 Teleported to %s", p504.name), Color3.fromRGB(100, 100, 255))
+    return true
+end
+local function vu536()
+    if # vu37 ~= 0 then
+        if vu1.FAVORITES_PRIORITY_ENABLED and # vu4 > 0 then
+            local v535 = vu153()
+            if v535 then
+                vu89("\239\191\189\239\191\189\239\191\189\239\191\189\239\191\189 Teleporting to priority: " .. v535.name, vu7.Yellow)
+                vu534(v535)
+                return
+            end
+            vu89("\239\191\189\239\191\189\239\184\143 No favorites found, using highest gen", vu7.TextDim)
+        end
+        vu534(vu37[1])
+    else
+        vu89("No brainrots found yet!", vu7.Yellow)
+    end
+end
+local function v537()
+    task.wait(0.5)
+    if # vu37 > 0 then
+        vu536()
+    end
+end
+local function vu547()
+    if vu41 then
+        vu89("Cloner already in progress!", vu7.Yellow)
+    else
+        vu41 = true
+        local v545, v546 = pcall(function()
+            local v538 = vu31.Character
+            if not v538 then
+                error("Character not found")
+            end
+            local v539 = v538:FindFirstChild("Humanoid")
+            if not v539 then
+                error("Humanoid not found")
+            end
+            local v540, v541, v542 = ipairs(v538:GetChildren())
+            while true do
+                local v543
+                v542, v543 = v540(v541, v542)
+                if v542 == nil then
+                    break
+                end
+                if v543:IsA("Tool") then
+                    v539:UnequipTools()
+                    task.wait(0.1)
+                    break
+                end
+            end
+            local v544 = vu31.Backpack:FindFirstChild("Quantum Cloner")
+            if not v544 then
+                error("Quantum Cloner not found in inventory!")
+            end
+            v539:EquipTool(v544)
+            task.wait()
+            vu12:WaitForChild("Packages"):WaitForChild("Net"):WaitForChild("RE/UseItem"):FireServer()
+            task.wait()
+            vu12:WaitForChild("Packages"):WaitForChild("Net"):WaitForChild("RE/QuantumCloner/OnTeleport"):FireServer()
+            vu89("Instant Cloner Activated!", vu7.Cyan)
+        end)
+        if not v545 then
+            vu89("Cloner Failed: " .. tostring(v546), vu7.Red)
+        end
+        task.wait(1)
+        vu41 = false
+    end
+end
+local function vu548()
+    vu89("Kicking...", vu7.Red)
+    task.wait()
+    vu31:Kick("Kicked the boii :E")
+end
+local function vu553()
+    local vu549 = game.PlaceId
+    local vu550 = game.JobId
+    vu89("Rejoining current server...", vu7.Cyan)
+    task.delay(0.15, function()
+        local v551, v552 = pcall(function()
+            if vu550 and vu550 ~= "" then
+                vu16:TeleportToPlaceInstance(vu549, vu550, vu31)
+            else
+                vu16:Teleport(vu549, vu31)
+            end
+        end)
+        if not v551 and v552 then
+            vu89("Rejoin failed: " .. tostring(v552), vu7.Red)
+        end
+    end)
+end
+local function vu556(p554)
+    if vu40 ~= "" then
+        local v555 = vu40:lower()
+        if not (p554.name:lower():find(v555) or (p554.mutation:lower():find(v555) or p554.traits:lower():find(v555))) then
+            return false
+        end
+    end
+    if p554.genValue >= vu1.MIN_GEN_VALUE then
+        if vu1.SHOW_MUTATIONS_ONLY and p554.mutation == "None" then
+            return false
+        else
+            return (not vu1.SHOW_TRAITS_ONLY or p554.traits ~= "None") and true or false
+        end
+    else
+        return false
+    end
+end
+local function vu560(p557)
+    if p557 then
+        p557.total.Text = tostring(vu47.totalAnimals)
+        local v558 = vu30
+        p557.value.Text = "$" .. v558:ToString(vu47.totalValue) .. "/s"
+        local v559 = vu30
+        p557.highest.Text = "$" .. v559:ToString(vu47.highestGen) .. "/s"
+        p557.mutations.Text = tostring(vu47.mutationCount)
+        p557.traits.Text = tostring(vu47.traitCount)
+    end
+end
+local function vu567(p561)
+    if not p561 then
+        return ""
+    end
+    local v562, v563, v564 = pairs(p561)
+    local v565 = ""
+    while true do
+        local v566
+        v564, v566 = v562(v563, v564)
+        if v564 == nil then
+            break
+        end
+        if type(v566) == "table" then
+            v565 = v565 .. tostring(v564) .. tostring(v566.Index) .. tostring(v566.Mutation)
+        end
+    end
+    return v565
+end
+local function vu573(p568)
+    if not (p568 and p568.Parent) then
+        return false
+    end
+    local v569 = p568:FindFirstChild("PlotSign")
+    if not v569 then
+        return false
+    end
+    local vu570 = v569:FindFirstChild("YourBase")
+    if not vu570 then
+        return false
+    end
+    if not vu570:IsA("BillboardGui") then
+        return false
+    end
+    local v571, v572 = pcall(function()
+        return vu570.Enabled
+    end)
+    if v571 then
+        v571 = v572 == true
+    end
+    return v571
+end
+local function vu603(pu574, pu575)
+    pcall(function()
+        if vu1.IGNORE_MY_BASE and vu573(pu574) then
+            for v576 = # vu37, 1, - 1 do
+                if vu37[v576].plot == pu574.Name then
+                    table.remove(vu37, v576)
+                end
+            end
+            vu50[pu574.Name] = nil
+            updateAnimalsList()
+            vu560(pu575)
+            vu196()
+            return
+        else
+            local v577 = pu574.Name
+            local v578 = vu26:Get(v577)
+            if v578 then
+                local v579 = v578:Get("AnimalList")
+                local v580 = vu567(v579)
+                if vu50[v577] ~= v580 then
+                    vu50[v577] = v580
+                    for v581 = # vu37, 1, - 1 do
+                        if vu37[v581].plot == pu574.Name then
+                            table.remove(vu37, v581)
+                        end
+                    end
+                    local v582 = v578:Get("Owner")
+                    if v582 and vu9:FindFirstChild(v582.Name) then
+                        local v583 = v582 and v582.Name or "Unknown"
+                        if v579 then
+                            local v584, v585, v586 = pairs(v579)
+                            while true do
+                                local v587
+                                v586, v587 = v584(v585, v586)
+                                if v586 == nil then
+                                    break
+                                end
+                                if type(v587) == "table" then
+                                    local v588 = v587.Index
+                                    local v589 = vu27[v588]
+                                    if v589 then
+                                        local v590 = v589.Rarity
+                                        local v591 = vu28[v590] and vu28[v590].Color or Color3.fromRGB(255, 255, 255)
+                                        local v592 = v587.Mutation or "None"
+                                        local v593 = v587.Traits and # v587.Traits > 0 and (table.concat(v587.Traits, ", ") or "None") or "None"
+                                        local v594 = vu29:GetGeneration(v588, v587.Mutation, v587.Traits, nil)
+                                        local v595 = "$" .. vu30:ToString(v594) .. "/s"
+                                        table.insert(vu37, {
+                                            name = v589.DisplayName or v588,
+                                            genText = v595,
+                                            genValue = v594,
+                                            rarity = v590,
+                                            rarityColor = v591,
+                                            mutation = v592,
+                                            traits = v593,
+                                            owner = v583,
+                                            plot = pu574.Name,
+                                            slot = tostring(v586),
+                                            uid = pu574.Name .. "_" .. tostring(v586)
+                                        })
+                                    end
+                                end
+                            end
+                            vu47 = {
+                                totalAnimals = 0,
+                                totalValue = 0,
+                                highestGen = 0,
+                                mutationCount = 0,
+                                traitCount = 0
+                            }
+                            local v596, v597, v598 = ipairs(vu37)
+                            while true do
+                                local v599
+                                v598, v599 = v596(v597, v598)
+                                if v598 == nil then
+                                    break
+                                end
+                                vu47.totalAnimals = vu47.totalAnimals + 1
+                                vu47.totalValue = vu47.totalValue + v599.genValue
+                                vu47.highestGen = math.max(vu47.highestGen, v599.genValue)
+                                if v599.mutation ~= "None" then
+                                    vu47.mutationCount = vu47.mutationCount + 1
+                                end
+                                if v599.traits ~= "None" then
+                                    vu47.traitCount = vu47.traitCount + 1
+                                end
+                            end
+                            table.sort(vu37, function(p600, p601)
+                                return p600.genValue > p601.genValue
+                            end)
+                            vu42 = vu37[1]
+                            updateAnimalsList()
+                            vu560(pu575)
+                            vu196()
+                        end
+                    else
+                        for v602 = # vu37, 1, - 1 do
+                            if vu37[v602].plot == pu574.Name then
+                                table.remove(vu37, v602)
+                            end
+                        end
+                        updateAnimalsList()
+                        vu560(pu575)
+                        return
+                    end
+                else
+                    return
+                end
+            else
+                return
+            end
+        end
+    end)
+end
+local function vu614(pu604, pu605)
+    if vu49[pu604.Name] then
+        return
+    end
+    local v606 = nil
+    local v607 = 0
+    local v608 = 10
+    while true do
+        if v606 or v607 >= v608 then
+            v610 = v606
+            break
+        end
+        local v609, v610 = pcall(function()
+            return vu26:Get(pu604.Name)
+        end)
+        if v609 and v610 then
+            break
+        end
+        v607 = v607 + 1
+        if v607 < v608 then
+            task.wait(0.5)
+        end
+    end
+    if v610 then
+        vu49[pu604.Name] = true
+        vu603(pu604, pu605)
+        local v611 = pu604.DescendantAdded:Connect(function()
+            task.wait(0.1)
+            vu603(pu604, pu605)
+        end)
+        table.insert(vu48, v611)
+        local v612 = pu604.DescendantRemoving:Connect(function()
+            task.wait(0.1)
+            vu603(pu604, pu605)
+        end)
+        table.insert(vu48, v612)
+        local v613 = task.spawn(function()
+            while pu604.Parent and vu49[pu604.Name] do
+                task.wait(5)
+                vu603(pu604, pu605)
+            end
+        end)
+        table.insert(vu48, v613)
+    end
+end
+local function v626(pu615)
+    local v616 = workspace:WaitForChild("Plots", 8)
+    if v616 then
+        local v617, v618, v619 = ipairs(v616:GetChildren())
+        while true do
+            local v620
+            v619, v620 = v617(v618, v619)
+            if v619 == nil then
+                break
+            end
+            vu614(v620, pu615)
+        end
+        local v622 = v616.ChildAdded:Connect(function(p621)
+            task.wait(0.5)
+            vu614(p621, pu615)
+        end)
+        table.insert(vu48, v622)
+        local v625 = v616.ChildRemoved:Connect(function(p623)
+            vu49[p623.Name] = nil
+            vu50[p623.Name] = nil
+            for v624 = # vu37, 1, - 1 do
+                if vu37[v624].plot == p623.Name then
+                    table.remove(vu37, v624)
+                end
+            end
+            updateAnimalsList()
+            vu560(pu615)
+            vu196()
+        end)
+        table.insert(vu48, v625)
+    else
+        warn("\239\191\189\239\191\189\239\184\143 Plots folder not found!")
+    end
+end
+local function vu631()
+    local v627, v628, v629 = ipairs(vu48)
+    while true do
+        local v630
+        v629, v630 = v627(v628, v629)
+        if v629 == nil then
+            break
+        end
+        if typeof(v630) ~= "RBXScriptConnection" then
+            if typeof(v630) == "thread" then
+                task.cancel(v630)
+            end
+        else
+            v630:Disconnect()
+        end
+    end
+    vu48 = {}
+    vu49 = {}
+    vu50 = {}
+end
+local function vu637()
+    local v632 = workspace:FindFirstChild("Plots")
+    if v632 then
+        local v633, v634, v635 = ipairs(v632:GetChildren())
+        while true do
+            local v636
+            v635, v636 = v633(v634, v635)
+            if v635 == nil then
+                break
+            end
+            vu603(v636, vu43)
+        end
+    end
+end
+vu9.PlayerRemoving:Connect(function(p638)
+    for v639 = # vu37, 1, - 1 do
+        if vu37[v639].owner == p638.Name then
+            table.remove(vu37, v639)
+        end
+    end
+    updateAnimalsList()
+    vu560(vu43)
+    vu196()
+end)
+local function vu647(p640, p641, p642, p643, p644)
+    local v645 = p644 or vu7.Cyan
+    local v646 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 70),
+        Position = UDim2.new(0, 10, 0, p643),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = p640
+    })
+    vu72(v646)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 12),
+        Parent = v646
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 20, 0, 18),
+        Position = UDim2.new(0, 15, 0, 12),
+        BackgroundTransparency = 1,
+        Text = p641,
+        TextColor3 = vu7.TextDim,
+        TextSize = 13,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v646
+    })
+    return vu80("TextLabel", {
+        Name = "ValueLabel",
+        Size = UDim2.new(1, - 20, 0, 28),
+        Position = UDim2.new(0, 15, 0, 32),
+        BackgroundTransparency = 1,
+        Text = p642,
+        TextColor3 = v645,
+        TextSize = 22,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v646
+    })
+end
+local function vu659(p648, p649, p650, p651, pu652)
+    local v653 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 50),
+        Position = UDim2.new(0, 10, 0, p651),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = p648
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v653
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(0.65, 0, 1, 0),
+        Position = UDim2.new(0, 15, 0, 0),
+        BackgroundTransparency = 1,
+        Text = p649,
+        TextColor3 = vu7.Text,
+        TextSize = 14,
+        Font = Enum.Font.GothamSemibold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v653
+    })
+    local vu654 = vu7.Accent
+    local vu655 = vu65(vu7.Surface, vu7.Accent, 0.25)
+    local vu656 = vu80("Frame", {
+        Size = UDim2.new(0, 50, 0, 28),
+        Position = UDim2.new(1, - 60, 0.5, - 14),
+        BackgroundColor3 = p650 and vu654 and vu654 or vu655,
+        BackgroundTransparency = p650 and 0.1 or 0.4,
+        BorderSizePixel = 0,
+        Parent = v653
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(1, 0),
+        Parent = vu656
+    })
+    local vu657 = vu80("Frame", {
+        Size = UDim2.new(0, 22, 0, 22),
+        Position = p650 and UDim2.new(0, 25, 0.5, - 11) or UDim2.new(0, 3, 0.5, - 11),
+        BackgroundColor3 = vu7.Text,
+        BorderSizePixel = 0,
+        Parent = vu656
+    })
+    vu72(vu657)
+    vu68(vu657)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(1, 0),
+        Parent = vu657
+    })
+    vu80("TextButton", {
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Text = "",
+        Parent = v653
+    }).MouseButton1Click:Connect(function()
+        local v658 = pu652()
+        vu84(vu656, vu60, {
+            BackgroundColor3 = v658 and vu654 or vu655,
+            BackgroundTransparency = v658 and 0.1 or 0.4
+        })
+        vu84(vu657, vu61, {
+            Position = v658 and UDim2.new(0, 25, 0.5, - 11) or UDim2.new(0, 3, 0.5, - 11)
+        })
+        vu97()
+    end)
+    vu72(v653)
+    return v653
+end
+local function vu671(p660, p661, p662, p663, pu664)
+    local v665 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 55),
+        Position = UDim2.new(0, 10, 0, p663),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = p660
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v665
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(0.55, 0, 1, 0),
+        Position = UDim2.new(0, 15, 0, 0),
+        BackgroundTransparency = 1,
+        Text = p661,
+        TextColor3 = vu7.Text,
+        TextSize = 14,
+        Font = Enum.Font.GothamSemibold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v665
+    })
+    local vu666 = vu80("TextButton", {
+        Size = UDim2.new(0, 90, 0, 38),
+        Position = UDim2.new(1, - 100, 0.5, - 19),
+        BackgroundColor3 = vu7.Purple,
+        BackgroundTransparency = 0.3,
+        Text = p662.Name,
+        TextColor3 = vu7.Text,
+        TextSize = 14,
+        Font = Enum.Font.GothamBold,
+        BorderSizePixel = 0,
+        Parent = v665
+    })
+    vu72(vu666)
+    vu68(vu666)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 8),
+        Parent = vu666
+    })
+    local vu667 = false
+    vu666.MouseButton1Click:Connect(function()
+        if not vu667 then
+            vu667 = true
+            vu666.Text = "..."
+            vu666.BackgroundColor3 = vu7.Yellow
+            local vu668 = nil
+            vu668 = vu10.InputBegan:Connect(function(p669, _)
+                if p669.UserInputType == Enum.UserInputType.Keyboard then
+                    local v670 = p669.KeyCode
+                    vu666.Text = v670.Name
+                    vu666.BackgroundColor3 = vu7.Purple
+                    pu664(v670)
+                    vu97()
+                    vu667 = false
+                    vu668:Disconnect()
+                end
+            end)
+        end
+    end)
+    vu72(v665)
+    return v665
+end
+local function vu681(p672, p673, p674, p675, p676, p677)
+    local v678 = p675 or vu7.Purple
+    local v679 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 55),
+        Position = UDim2.new(0, 10, 0, p676),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = p672
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v679
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(0.55, 0, 1, 0),
+        Position = UDim2.new(0, 15, 0, 0),
+        BackgroundTransparency = 1,
+        Text = p673,
+        TextColor3 = vu7.Text,
+        TextSize = 14,
+        Font = Enum.Font.GothamSemibold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v679
+    })
+    local v680 = vu80("TextButton", {
+        Size = UDim2.new(0, 90, 0, 38),
+        Position = UDim2.new(1, - 100, 0.5, - 19),
+        BackgroundColor3 = v678,
+        BackgroundTransparency = 0.3,
+        Text = p674 or "RUN",
+        TextColor3 = vu7.Text,
+        TextSize = 14,
+        Font = Enum.Font.GothamBold,
+        BorderSizePixel = 0,
+        Parent = v679
+    })
+    vu72(v680)
+    vu68(v680)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 8),
+        Parent = v680
+    })
+    v680.MouseButton1Click:Connect(p677)
+    vu72(v679)
+    return v679
+end
+local function vu702(pu682, p683)
+    local v684 = pu682.rarityColor or vu7.Purple
+    local v685 = vu65(v684, vu7.Purple, 0.35)
+    local v686 = vu80("Frame", {
+        Name = "AnimalEntry",
+        Size = UDim2.new(1, 0, 0, 110),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = p683
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v686
+    })
+    local v687 = vu80("Frame", {
+        Size = UDim2.new(0, 3, 1, 0),
+        Position = UDim2.new(0, 0, 0, 0),
+        BackgroundColor3 = v684,
+        BorderSizePixel = 0,
+        Parent = v686
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(1, 0),
+        Parent = v687
+    })
+    local v688 = vu120(pu682.name)
+    local v689 = vu80
+    local v690 = "TextLabel"
+    local v691 = {
+        Size = UDim2.new(1, - 120, 0, 22),
+        Position = UDim2.new(0, 15, 0, 10),
+        BackgroundTransparency = 1,
+        Text = (v688 and "\239\191\189\239\191\189 " or "") .. pu682.name
+    }
+    if v688 then
+        v685 = vu7.Yellow or v685
+    end
+    v691.TextColor3 = v685
+    v691.TextSize = 17
+    v691.Font = Enum.Font.GothamBold
+    v691.TextXAlignment = Enum.TextXAlignment.Left
+    v691.Parent = v686
+    v689(v690, v691)
+    vu80("TextLabel", {
+        Size = UDim2.new(0, 120, 0, 18),
+        Position = UDim2.new(0, 15, 0, 36),
+        BackgroundTransparency = 1,
+        Text = pu682.rarity,
+        TextColor3 = v684,
+        TextSize = 14,
+        Font = Enum.Font.GothamSemibold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v686
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 15, 0, 18),
+        Position = UDim2.new(0, 15, 0, 85),
+        BackgroundTransparency = 1,
+        Text = pu682.genText,
+        TextColor3 = vu7.Cyan,
+        TextSize = 15,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v686
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 120, 0, 18),
+        Position = UDim2.new(0, 15, 0, 58),
+        BackgroundTransparency = 1,
+        Text = pu682.mutation,
+        TextColor3 = vu7.Pink,
+        TextSize = 13,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v686
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 120, 0, 18),
+        Position = UDim2.new(0, 140, 0, 58),
+        BackgroundTransparency = 1,
+        Text = pu682.traits,
+        TextColor3 = vu7.Cyan,
+        TextSize = 13,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v686
+    })
+    local v692 = vu80("TextButton", {
+        Size = UDim2.new(0, 85, 0, 35),
+        Position = UDim2.new(1, - 95, 0.5, - 17.5),
+        BackgroundColor3 = vu7.Cyan,
+        BackgroundTransparency = 0.2,
+        Text = "TP",
+        TextColor3 = vu7.Text,
+        TextSize = 15,
+        Font = Enum.Font.GothamBold,
+        BorderSizePixel = 0,
+        Parent = v686
+    })
+    vu72(v692)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 8),
+        Parent = v692
+    })
+    v692.MouseButton1Click:Connect(function()
+        vu534(pu682)
+    end)
+    local vu693 = vu80("TextButton", {
+        Size = UDim2.new(0, 35, 0, 35),
+        Position = UDim2.new(1, - 135, 0.5, - 17.5),
+        BackgroundColor3 = v688 and vu7.Yellow or vu7.Surface,
+        BackgroundTransparency = v688 and 0.2 or 0.1,
+        Text = "\239\191\189\239\191\189",
+        TextColor3 = vu7.Text,
+        TextSize = 18,
+        Font = Enum.Font.GothamBold,
+        BorderSizePixel = 0,
+        Parent = v686
+    })
+    vu72(vu693)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 8),
+        Parent = vu693
+    })
+    vu693.MouseButton1Click:Connect(function()
+        if vu120(pu682.name) then
+            vu132(pu682.name)
+            vu693.BackgroundColor3 = vu7.Surface
+            vu693.BackgroundTransparency = 0.1
+        else
+            vu126(pu682.name)
+            vu693.BackgroundColor3 = vu7.Yellow
+            vu693.BackgroundTransparency = 0.2
+        end
+        task.wait(0.1)
+        updateAnimalsList()
+    end)
+    v686.BackgroundTransparency = 1
+    v687.BackgroundTransparency = 1
+    local v694, v695, v696 = ipairs(v686:GetChildren())
+    while true do
+        local v697
+        v696, v697 = v694(v695, v696)
+        if v696 == nil then
+            break
+        end
+        if v697:IsA("TextLabel") or v697:IsA("TextButton") then
+            v697.TextTransparency = 1
+        end
+    end
+    vu84(v686, vu61, {
+        BackgroundTransparency = vu7.SurfaceTransparency
+    })
+    vu84(v687, vu61, {
+        BackgroundTransparency = 0
+    })
+    local v698, v699, v700 = ipairs(v686:GetChildren())
+    while true do
+        local v701
+        v700, v701 = v698(v699, v700)
+        if v700 == nil then
+            break
+        end
+        if v701:IsA("TextLabel") or v701:IsA("TextButton") then
+            vu84(v701, vu61, {
+                TextTransparency = 0
+            })
+        end
+    end
+    return v686
+end
+function updateAnimalsList()
+    if vu36 and vu36.Parent then
+        local v703 = vu36:FindFirstChild("AnimalsTab")
+        if v703 then
+            local v704 = v703:FindFirstChild("AnimalList")
+            if v704 then
+                local v705, v706, v707 = ipairs(v704:GetChildren())
+                while true do
+                    local v708
+                    v707, v708 = v705(v706, v707)
+                    if v707 == nil then
+                        break
+                    end
+                    if v708:IsA("Frame") and v708.Name == "AnimalEntry" then
+                        v708:Destroy()
+                    end
+                end
+                local v709, v710, v711 = ipairs(vu37)
+                local v712 = 0
+                while true do
+                    local v713
+                    v711, v713 = v709(v710, v711)
+                    if v711 == nil then
+                        break
+                    end
+                    if vu556(v713) then
+                        vu702(v713, v704).LayoutOrder = v712
+                        v712 = v712 + 1
+                    end
+                end
+                local v714 = v704:FindFirstChild("UIListLayout")
+                if v714 then
+                    v704.CanvasSize = UDim2.new(0, 0, 0, v714.AbsoluteContentSize.Y + 15)
+                end
+            end
+        else
+            return
+        end
+    else
+        return
+    end
+end
+local function vu721(p715)
+    local v716 = vu80("Frame", {
+        Name = "AnimalsTab",
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Visible = true,
+        Parent = p715
+    })
+    local v717 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 45),
+        Position = UDim2.new(0, 10, 0, 10),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = v716
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v717
+    })
+    local vu718 = vu80("TextBox", {
+        Size = UDim2.new(1, - 30, 1, 0),
+        Position = UDim2.new(0, 15, 0, 0),
+        BackgroundTransparency = 1,
+        PlaceholderText = "Search brainrots, mutations, traits...",
+        Text = "",
+        TextColor3 = vu7.Text,
+        PlaceholderColor3 = vu7.Pink,
+        TextSize = 15,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ClearTextOnFocus = false,
+        Parent = v717
+    })
+    local v719 = vu718
+    vu718.GetPropertyChangedSignal(v719, "Text"):Connect(function()
+        vu40 = vu718.Text
+        task.spawn(updateAnimalsList)
+    end)
+    local v720 = vu80("ScrollingFrame", {
+        Name = "AnimalList",
+        Size = UDim2.new(1, - 20, 1, - 65),
+        Position = UDim2.new(0, 10, 0, 65),
+        BackgroundColor3 = vu7.Background,
+        BackgroundTransparency = 0.8,
+        BorderSizePixel = 0,
+        ScrollBarThickness = 6,
+        ScrollBarImageColor3 = vu7.Purple,
+        Parent = v716
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v720
+    })
+    vu80("UIListLayout", {
+        Padding = UDim.new(0, 10),
+        SortOrder = Enum.SortOrder.LayoutOrder,
+        Parent = v720
+    })
+    return v716
+end
+local function vu724(p722)
+    local v723 = vu80("Frame", {
+        Name = "StatsTab",
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Visible = false,
+        Parent = p722
+    })
+    return v723, {
+        total = vu647(v723, "Total Animals", "0", 15, vu7.Text),
+        value = vu647(v723, "Total Value/s", "$0", 95, vu7.Cyan),
+        highest = vu647(v723, "Highest Gen", "$0/s", 175, vu7.Yellow),
+        mutations = vu647(v723, "With Mutations", "0", 255, vu7.Accent),
+        traits = vu647(v723, "With Traits", "0", 335, vu7.Blue)
+    }
+end
+local function vu754(p725)
+    local v726 = vu80("Frame", {
+        Name = "FavoritesTab",
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Visible = false,
+        Parent = p725
+    })
+    local v727 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 60),
+        Position = UDim2.new(0, 10, 0, 10),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = v726
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 12),
+        Parent = v727
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 30, 0, 24),
+        Position = UDim2.new(0, 15, 0, 10),
+        BackgroundTransparency = 1,
+        Text = "\239\191\189\239\191\189 FAVORITES PRIORITY",
+        TextColor3 = vu7.Yellow,
+        TextSize = 16,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v727
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 30, 0, 16),
+        Position = UDim2.new(0, 15, 0, 36),
+        BackgroundTransparency = 1,
+        Text = "Higher = More Priority | Will TP to highest priority first",
+        TextColor3 = vu7.TextDim,
+        TextSize = 12,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v727
+    })
+    local v728 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 50),
+        Position = UDim2.new(0, 10, 0, 80),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = v726
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = v728
+    })
+    local vu729 = vu80("TextBox", {
+        Size = UDim2.new(1, - 110, 1, 0),
+        Position = UDim2.new(0, 15, 0, 0),
+        BackgroundTransparency = 1,
+        PlaceholderText = "Enter animal name (e.g., Garama, Dragon)...",
+        Text = "",
+        TextColor3 = vu7.Text,
+        PlaceholderColor3 = vu7.TextDim,
+        TextSize = 14,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ClearTextOnFocus = false,
+        Parent = v728
+    })
+    vu72(vu729)
+    local v730 = vu80("TextButton", {
+        Size = UDim2.new(0, 80, 0, 38),
+        Position = UDim2.new(1, - 90, 0.5, - 19),
+        BackgroundColor3 = vu7.Yellow,
+        BackgroundTransparency = 0.2,
+        Text = "ADD",
+        TextColor3 = vu7.Text,
+        TextSize = 14,
+        Font = Enum.Font.GothamBold,
+        BorderSizePixel = 0,
+        Parent = v728
+    })
+    vu72(v730)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 8),
+        Parent = v730
+    })
+    local vu731 = vu80("ScrollingFrame", {
+        Name = "FavoritesList",
+        Size = UDim2.new(1, - 20, 1, - 215),
+        Position = UDim2.new(0, 10, 0, 140),
+        BackgroundColor3 = vu7.Background,
+        BackgroundTransparency = 0.8,
+        BorderSizePixel = 0,
+        ScrollBarThickness = 6,
+        ScrollBarImageColor3 = vu7.Yellow,
+        Parent = v726
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 10),
+        Parent = vu731
+    })
+    vu80("UIListLayout", {
+        Padding = UDim.new(0, 8),
+        SortOrder = Enum.SortOrder.LayoutOrder,
+        Parent = vu731
+    })
+    local function vu747()
+        local v732 = vu731
+        local v733, v734, v735 = ipairs(v732:GetChildren())
+        while true do
+            local v736, v737 = v733(v734, v735)
+            if v736 == nil then
+                break
+            end
+            v735 = v736
+            if v737:IsA("Frame") and v737.Name == "FavoriteEntry" then
+                v737:Destroy()
+            end
+        end
+        local v738, v739, vu740 = ipairs(vu4)
+        while true do
+            local vu741
+            vu740, vu741 = v738(v739, vu740)
+            if vu740 == nil then
+                break
+            end
+            local v742 = vu80("Frame", {
+                Name = "FavoriteEntry",
+                Size = UDim2.new(1, 0, 0, 55),
+                BackgroundColor3 = vu7.Surface,
+                BackgroundTransparency = vu7.SurfaceTransparency,
+                BorderSizePixel = 0,
+                LayoutOrder = vu740,
+                Parent = vu731
+            })
+            vu80("UICorner", {
+                CornerRadius = UDim.new(0, 10),
+                Parent = v742
+            })
+            vu80("TextLabel", {
+                Size = UDim2.new(0, 35, 1, 0),
+                Position = UDim2.new(0, 10, 0, 0),
+                BackgroundTransparency = 1,
+                Text = "#" .. vu740,
+                TextColor3 = vu7.Yellow,
+                TextSize = 18,
+                Font = Enum.Font.GothamBold,
+                TextXAlignment = Enum.TextXAlignment.Left,
+                Parent = v742
+            })
+            vu80("TextLabel", {
+                Size = UDim2.new(1, - 200, 1, 0),
+                Position = UDim2.new(0, 50, 0, 0),
+                BackgroundTransparency = 1,
+                Text = vu741,
+                TextColor3 = vu7.Text,
+                TextSize = 15,
+                Font = Enum.Font.GothamSemibold,
+                TextXAlignment = Enum.TextXAlignment.Left,
+                Parent = v742
+            })
+            local v743 = vu80("TextButton", {
+                Size = UDim2.new(0, 40, 0, 40),
+                Position = UDim2.new(1, - 135, 0.5, - 20),
+                BackgroundColor3 = vu7.Cyan,
+                BackgroundTransparency = 0.2,
+                Text = "\239\191\189\239\191\189",
+                TextColor3 = vu7.Text,
+                TextSize = 16,
+                Font = Enum.Font.GothamBold,
+                BorderSizePixel = 0,
+                Visible = vu740 > 1,
+                Parent = v742
+            })
+            vu72(v743)
+            vu80("UICorner", {
+                CornerRadius = UDim.new(0, 8),
+                Parent = v743
+            })
+            v743.MouseButton1Click:Connect(function()
+                if vu138(vu740) then
+                    vu747()
+                    vu89("Moved up: " .. vu741, vu7.Cyan)
+                end
+            end)
+            local v744 = vu80("TextButton", {
+                Size = UDim2.new(0, 40, 0, 40),
+                Position = UDim2.new(1, - 90, 0.5, - 20),
+                BackgroundColor3 = vu7.Cyan,
+                BackgroundTransparency = 0.2,
+                Text = "\239\191\189\239\191\189",
+                TextColor3 = vu7.Text,
+                TextSize = 16,
+                Font = Enum.Font.GothamBold,
+                BorderSizePixel = 0,
+                Visible = vu740 < # vu4,
+                Parent = v742
+            })
+            vu72(v744)
+            vu80("UICorner", {
+                CornerRadius = UDim.new(0, 8),
+                Parent = v744
+            })
+            v744.MouseButton1Click:Connect(function()
+                if vu144(vu740) then
+                    vu747()
+                    vu89("Moved down: " .. vu741, vu7.Cyan)
+                end
+            end)
+            local v745 = vu80("TextButton", {
+                Size = UDim2.new(0, 40, 0, 40),
+                Position = UDim2.new(1, - 45, 0.5, - 20),
+                BackgroundColor3 = vu7.Red,
+                BackgroundTransparency = 0.2,
+                Text = "X",
+                TextColor3 = vu7.Text,
+                TextSize = 18,
+                Font = Enum.Font.GothamBold,
+                BorderSizePixel = 0,
+                Parent = v742
+            })
+            vu72(v745)
+            vu80("UICorner", {
+                CornerRadius = UDim.new(0, 8),
+                Parent = v745
+            })
+            v745.MouseButton1Click:Connect(function()
+                vu132(vu741)
+                vu747()
+                updateAnimalsList()
+            end)
+        end
+        local v746 = vu731:FindFirstChild("UIListLayout")
+        if v746 then
+            vu731.CanvasSize = UDim2.new(0, 0, 0, v746.AbsoluteContentSize.Y + 15)
+        end
+    end
+    v730.MouseButton1Click:Connect(function()
+        local v748 = vu729.Text:match("^%s*(.-)%s*$")
+        if v748 == "" then
+            vu89("Please enter an animal name!", vu7.Yellow)
+        elseif vu126(v748) then
+            vu729.Text = ""
+            vu747()
+        end
+    end)
+    vu729.FocusLost:Connect(function(p749)
+        if p749 then
+            local v750 = vu729.Text:match("^%s*(.-)%s*$")
+            if v750 ~= "" and vu126(v750) then
+                vu729.Text = ""
+                vu747()
+            end
+        end
+    end)
+    local v751 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 60),
+        Position = UDim2.new(0, 10, 1, - 70),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = vu7.SurfaceTransparency,
+        BorderSizePixel = 0,
+        Parent = v726
+    })
+    vu80("UICorner", {
+        CornerRadius = UDim.new(0, 12),
+        Parent = v751
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(0.7, 0, 0, 20),
+        Position = UDim2.new(0, 15, 0, 10),
+        BackgroundTransparency = 1,
+        Text = "\239\191\189\239\191\189 Apply Favorites Priority",
+        TextColor3 = vu7.Yellow,
+        TextSize = 15,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v751
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(0.7, 0, 0, 16),
+        Position = UDim2.new(0, 15, 0, 32),
+        BackgroundTransparency = 1,
+        Text = "When enabled, keybind TPs to favorites first",
+        TextColor3 = vu7.TextDim,
+        TextSize = 11,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v751
+    })
+    local vu752 = vu80("Frame", {
+        Size = UDim2.new(0, 50, 0, 28),
+        Position = UDim2.new(1, - 60, 0.5, - 14),
+        BackgroundColor3 = vu1.FAVORITES_PRIORITY_ENABLED and vu7.Cyan or vu7.Surface,
+        BackgroundTransparency = vu1.FAVORITES_PRIORITY_ENABLED and 0.2 or 0,
+        BorderSizePixel = 0,
+        Parent = v751
+    })
+    vu72(vu752)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(1, 0),
+        Parent = vu752
+    })
+    local vu753 = vu80("Frame", {
+        Size = UDim2.new(0, 22, 0, 22),
+        Position = vu1.FAVORITES_PRIORITY_ENABLED and UDim2.new(0, 25, 0.5, - 11) or UDim2.new(0, 3, 0.5, - 11),
+        BackgroundColor3 = vu7.Text,
+        BorderSizePixel = 0,
+        Parent = vu752
+    })
+    vu72(vu753)
+    vu68(vu753)
+    vu80("UICorner", {
+        CornerRadius = UDim.new(1, 0),
+        Parent = vu753
+    })
+    vu80("TextButton", {
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Text = "",
+        Parent = v751
+    }).MouseButton1Click:Connect(function()
+        vu1.FAVORITES_PRIORITY_ENABLED = not vu1.FAVORITES_PRIORITY_ENABLED
+        vu84(vu752, vu60, {
+            BackgroundColor3 = vu1.FAVORITES_PRIORITY_ENABLED and vu7.Cyan or vu7.Surface,
+            BackgroundTransparency = vu1.FAVORITES_PRIORITY_ENABLED and 0.2 or 0
+        })
+        vu84(vu753, vu61, {
+            Position = vu1.FAVORITES_PRIORITY_ENABLED and UDim2.new(0, 25, 0.5, - 11) or UDim2.new(0, 3, 0.5, - 11)
+        })
+        vu97()
+        if vu89 then
+            vu89(vu1.FAVORITES_PRIORITY_ENABLED and "\239\191\189\239\191\189 Favorites Priority Enabled" or "\239\191\189\239\191\189 Favorites Priority Disabled", vu1.FAVORITES_PRIORITY_ENABLED and vu7.Cyan or vu7.Red)
+        end
+    end)
+    vu747()
+    return v726, vu747
+end
+local function vu771(p755)
+    local v756 = vu80("Frame", {
+        Name = "ActionsTab",
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Visible = false,
+        Parent = p755
+    })
+    local vu757 = vu80("ScrollingFrame", {
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        ScrollBarThickness = 6,
+        ScrollBarImageColor3 = vu7.Purple,
+        BorderSizePixel = 0,
+        Parent = v756
+    })
+    local vu758 = vu80("UIListLayout", {
+        Padding = UDim.new(0, 12),
+        SortOrder = Enum.SortOrder.LayoutOrder,
+        Parent = vu757
+    })
+    local vu759 = 1
+    local function vu760()
+        vu759 = vu759 + 1
+        return vu759
+    end
+    local function v763(p761)
+        local v762 = vu80("Frame", {
+            Size = UDim2.new(1, - 20, 0, 26),
+            BackgroundTransparency = 1,
+            Parent = vu757,
+            LayoutOrder = vu760()
+        })
+        vu80("TextLabel", {
+            Size = UDim2.new(1, 0, 1, 0),
+            BackgroundTransparency = 1,
+            Text = p761,
+            TextColor3 = vu7.Purple,
+            TextSize = 18,
+            Font = Enum.Font.GothamBold,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            Position = UDim2.new(0, 10, 0, 0),
+            Parent = v762
+        })
+    end
+    v763("KEYBINDS")
+    vu671(vu757, "Toggle GUI", vu1.TOGGLE_GUI_KEYBIND, 0, function(p764)
+        vu1.TOGGLE_GUI_KEYBIND = p764
+        vu97()
+    end).LayoutOrder = vu760()
+    vu671(vu757, "Teleport to Highest", vu1.TELEPORT_KEYBIND, 0, function(p765)
+        vu1.TELEPORT_KEYBIND = p765
+        vu97()
+    end).LayoutOrder = vu760()
+    vu671(vu757, "Instant Cloner", vu1.INSTANT_CLONER_KEYBIND, 0, function(p766)
+        vu1.INSTANT_CLONER_KEYBIND = p766
+        vu97()
+    end).LayoutOrder = vu760()
+    vu671(vu757, "Floor Steal", vu1.FLOOR_STEAL_KEYBIND, 0, function(p767)
+        vu1.FLOOR_STEAL_KEYBIND = p767
+        vu97()
+    end).LayoutOrder = vu760()
+    vu671(vu757, "Kick Self", vu1.KICK_SELF_KEYBIND, 0, function(p768)
+        vu1.KICK_SELF_KEYBIND = p768
+        vu97()
+    end).LayoutOrder = vu760()
+    vu671(vu757, "Rejoin Server", vu1.REJOIN_KEYBIND, 0, function(p769)
+        vu1.REJOIN_KEYBIND = p769
+        vu97()
+    end).LayoutOrder = vu760()
+    v763("MAIN FEATURES")
+    vu659(vu757, "Auto-Teleport on Start", vu1.AUTO_TP_ENABLED, 0, function()
+        vu1.AUTO_TP_ENABLED = not vu1.AUTO_TP_ENABLED
+        vu97()
+        return vu1.AUTO_TP_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Safe Teleport", vu1.SAFE_TELEPORT, 0, function()
+        vu1.SAFE_TELEPORT = not vu1.SAFE_TELEPORT
+        vu97()
+        return vu1.SAFE_TELEPORT
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Auto-Steal Highest Gen", vu1.AUTO_STEAL_ENABLED, 0, function()
+        vu1.AUTO_STEAL_ENABLED = not vu1.AUTO_STEAL_ENABLED
+        vu97()
+        return vu1.AUTO_STEAL_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Floor Steal", vu1.FLOOR_STEAL_ENABLED, 0, function()
+        vu1.FLOOR_STEAL_ENABLED = not vu1.FLOOR_STEAL_ENABLED
+        vu97()
+        if vu1.FLOOR_STEAL_ENABLED then
+            vu233()
+        else
+            vu234()
+        end
+        return vu1.FLOOR_STEAL_ENABLED
+    end).LayoutOrder = vu760()
+    vu681(vu757, "Teleport to Highest", "TELEPORT", vu7.Cyan, 0, function()
+        vu536()
+    end).LayoutOrder = vu760()
+    vu681(vu757, "Desync V3 (No Lagback & Forever)", "ACTIVATE", vu7.Purple, 0, function()
+        vu167()
+    end).LayoutOrder = vu760()
+    vu681(vu757, "Instant Cloner", "CLONE", vu7.Purple, 0, function()
+        vu547()
+    end).LayoutOrder = vu760()
+    vu681(vu757, "Kick Self", "KICK", vu7.Red, 0, function()
+        vu548()
+    end).LayoutOrder = vu760()
+    vu681(vu757, "Rejoin Same Server", "REJOIN", vu7.Cyan, 0, function()
+        vu553()
+    end).LayoutOrder = vu760()
+    v763("ESP")
+    vu659(vu757, "Brainrot ESP (Best + Min Gen 10M)", vu1.ESP_ENABLED, 0, function()
+        vu1.ESP_ENABLED = not vu1.ESP_ENABLED
+        vu97()
+        vu196()
+        return vu1.ESP_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Player ESP", vu1.ESP_PLAYERS_ENABLED, 0, function()
+        vu1.ESP_PLAYERS_ENABLED = not vu1.ESP_PLAYERS_ENABLED
+        vu97()
+        vu228()
+        return vu1.ESP_PLAYERS_ENABLED
+    end).LayoutOrder = vu760()
+    v763("MISC")
+    vu659(vu757, "Load Tuff Optimizer", vu1.OptimizerEnabled, 0, function()
+        vu1.OptimizerEnabled = not vu1.OptimizerEnabled
+        vu97()
+        if vu1.OptimizerEnabled then
+            pcall(vu298.Enable)
+        else
+            vu298.Disable()
+        end
+        return vu1.OptimizerEnabled
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Anti-Lag (No FPS Killers)", vu1.ANTI_LAG_ENABLED, 0, function()
+        vu1.ANTI_LAG_ENABLED = not vu1.ANTI_LAG_ENABLED
+        vu97()
+        if vu1.ANTI_LAG_ENABLED then
+            vu336.Enable()
+        else
+            vu336.Disable()
+        end
+        return vu1.ANTI_LAG_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Anti-Bee & Anti-Disco", vu1.ANTI_BEE_DISCO_ENABLED, 0, function()
+        vu1.ANTI_BEE_DISCO_ENABLED = not vu1.ANTI_BEE_DISCO_ENABLED
+        vu97()
+        if vu1.ANTI_BEE_DISCO_ENABLED then
+            vu380.Enable()
+        else
+            vu380.Disable()
+        end
+        return vu1.ANTI_BEE_DISCO_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Anti-Ragdoll v1 (Freeze Only)", vu1.ANTI_RAGDOLL_V1_ENABLED, 0, function()
+        vu1.ANTI_RAGDOLL_V1_ENABLED = not vu1.ANTI_RAGDOLL_V1_ENABLED
+        if vu1.ANTI_RAGDOLL_V1_ENABLED then
+            vu1.ANTI_RAGDOLL_V2_ENABLED = false
+            vu397.Enable("v2")
+        else
+            vu397.Disable()
+        end
+        vu97()
+        return vu1.ANTI_RAGDOLL_V1_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Anti-Ragdoll v2 (Moveable)", vu1.ANTI_RAGDOLL_V2_ENABLED, 0, function()
+        vu1.ANTI_RAGDOLL_V2_ENABLED = not vu1.ANTI_RAGDOLL_V2_ENABLED
+        if vu1.ANTI_RAGDOLL_V2_ENABLED then
+            vu1.ANTI_RAGDOLL_V1_ENABLED = false
+            vu397.Enable("v1")
+        else
+            vu397.Disable()
+        end
+        vu97()
+        return vu1.ANTI_RAGDOLL_V2_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Ignore My Base (No TP / No ESP)", vu1.IGNORE_MY_BASE, 0, function()
+        vu1.IGNORE_MY_BASE = not vu1.IGNORE_MY_BASE
+        vu97()
+        vu637()
+        return vu1.IGNORE_MY_BASE
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Xray Base", vu1.INVISIBLE_BASE_WALLS_ENABLED, 0, function()
+        vu1.INVISIBLE_BASE_WALLS_ENABLED = not vu1.INVISIBLE_BASE_WALLS_ENABLED
+        vu97()
+        if vu1.INVISIBLE_BASE_WALLS_ENABLED then
+            vu246()
+        else
+            vu251()
+        end
+        return vu1.INVISIBLE_BASE_WALLS_ENABLED
+    end).LayoutOrder = vu760()
+    vu659(vu757, "Auto-Hide GUI on Start", vu1.AUTO_HIDE_ENABLED, 0, function()
+        vu1.AUTO_HIDE_ENABLED = not vu1.AUTO_HIDE_ENABLED
+        vu97()
+        return vu1.AUTO_HIDE_ENABLED
+    end).LayoutOrder = vu760()
+    local v770 = vu758
+    vu758.GetPropertyChangedSignal(v770, "AbsoluteContentSize"):Connect(function()
+        vu757.CanvasSize = UDim2.new(0, 0, 0, vu758.AbsoluteContentSize.Y + 20)
+    end)
+    return v756
+end
+local function v819()
+    vu34 = vu80("ScreenGui", {
+        Name = "BrainrotFinder",
+        ResetOnSpawn = false,
+        Parent = vu33
+    })
+    local v772 = Instance.new("Frame")
+    v772.Size = UDim2.new(0, 350, 0, 100)
+    v772.Position = UDim2.new(0.5, 375, 0, 600)
+    v772.BackgroundColor3 = vu7.Background
+    v772.BackgroundTransparency = vu7.BackgroundTransparency
+    v772.BorderSizePixel = 0
+    v772.ZIndex = 99999
+    v772.Parent = vu34
+    Instance.new("UICorner", v772).CornerRadius = UDim.new(0, 10)
+    local v773 = Instance.new("TextLabel")
+    v773.Size = UDim2.new(1, 0, 0, 22)
+    v773.Position = UDim2.new(0, 87, 0, 5)
+    v773.BackgroundTransparency = 1
+    v773.Text = "BK\'s Hub | v1.6"
+    v773.Font = Enum.Font.GothamBold
+    v773.TextSize = 24
+    v773.TextColor3 = vu7.Purple
+    v773.TextXAlignment = Enum.TextXAlignment.Left
+    v773.ZIndex = 99999
+    v773.Parent = v772
+    vu68(v773)
+    local v774 = Instance.new("TextLabel")
+    v774.Size = UDim2.new(1, 0, 0, 18)
+    v774.Position = UDim2.new(0, 10, 0, 30)
+    v774.BackgroundTransparency = 1
+    v774.Text = "@bkmd_ytt | discord.gg/XKxQwBd2zT"
+    v774.Font = Enum.Font.Gotham
+    v774.TextSize = 20
+    v774.TextColor3 = vu7.Pink
+    v774.TextXAlignment = Enum.TextXAlignment.Left
+    v774.ZIndex = 99999
+    v774.Parent = v772
+    vu68(v774)
+    local vu775 = Instance.new("TextLabel")
+    vu775.Size = UDim2.new(1, - 10, 0, 20)
+    vu775.Position = UDim2.new(0, 80, 0, 60)
+    vu775.BackgroundTransparency = 1
+    vu775.Font = Enum.Font.GothamBold
+    vu775.TextSize = 18
+    vu775.TextColor3 = vu7.Cyan
+    vu775.TextXAlignment = Enum.TextXAlignment.Left
+    vu775.ZIndex = 99999
+    vu775.Parent = v772
+    vu68(vu775)
+    local vu776 = 0
+    local vu777 = tick()
+    vu14.RenderStepped:Connect(function()
+        vu776 = vu776 + 1
+        local v778 = tick()
+        if v778 - vu777 >= 1 then
+            local v779 = vu776
+            vu776 = 0
+            vu777 = v778
+            local v780 = vu15.Network.ServerStatsItem["Data Ping"]:GetValue()
+            vu775.Text = "FPS: " .. v779 .. "    PING: " .. math.floor(v780 + 0.5) .. "ms"
+        end
+    end)
+    vu35 = vu80("Frame", {
+        Name = "MainFrame",
+        Size = UDim2.new(0, 400, 0, 570),
+        Position = UDim2.new(0, 1150, 0, 0),
+        BackgroundColor3 = vu7.Background,
+        BackgroundTransparency = vu7.BackgroundTransparency,
+        BorderSizePixel = 0,
+        Parent = vu34
+    })
+    Instance.new("UICorner", vu35).CornerRadius = UDim.new(0, 12)
+    local v781 = vu80("Frame", {
+        Size = UDim2.new(1, 0, 0, 60),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        Parent = vu35
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 60, 0, 25),
+        Position = UDim2.new(0, 15, 0, 10),
+        BackgroundTransparency = 1,
+        Text = "BK\'s | v1.6",
+        TextColor3 = vu7.Purple,
+        TextSize = 19,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v781
+    })
+    vu80("TextLabel", {
+        Size = UDim2.new(1, - 60, 0, 18),
+        Position = UDim2.new(0, 15, 0, 35),
+        BackgroundTransparency = 1,
+        Text = "by Tuff Boii | @bkmd_ytt",
+        TextColor3 = vu7.Pink,
+        TextSize = 13,
+        Font = Enum.Font.Gotham,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Parent = v781
+    })
+    local v782 = vu80("Frame", {
+        Size = UDim2.new(1, - 20, 0, 40),
+        Position = UDim2.new(0, 10, 0, 60),
+        BackgroundColor3 = vu7.Surface,
+        BackgroundTransparency = 0.5,
+        BorderSizePixel = 0,
+        Parent = vu35
+    })
+    Instance.new("UICorner", v782).CornerRadius = UDim.new(0, 10)
+    local v783 = {
+        "Brainrots",
+        "Priority",
+        "Tuff :3",
+        "Stats"
+    }
+    local v784 = 1 / # v783
+    local v785, v786, v787 = ipairs(v783)
+    local v788 = {
+        "animals",
+        "favorites",
+        "actions",
+        "stats"
+    }
+    local vu789 = {}
+    while true do
+        local v790
+        v787, v790 = v785(v786, v787)
+        if v787 == nil then
+            break
+        end
+        local v791 = vu39 == v788[v787]
+        local v792 = vu80("TextButton", {
+            Size = UDim2.new(v784, 0, 1, 0),
+            Position = UDim2.new(v784 * (v787 - 1), 0, 0, 0),
+            BackgroundTransparency = 1,
+            Text = v790,
+            TextColor3 = v791 and vu7.Purple or vu7.TextDim,
+            TextSize = 14,
+            Font = Enum.Font.GothamBold,
+            BorderSizePixel = 0,
+            Parent = v782
+        })
+        vu789[v788[v787] ] = v792
+    end
+    vu36 = vu80("Frame", {
+        Name = "ContentFrame",
+        Size = UDim2.new(1, 0, 1, - 110),
+        Position = UDim2.new(0, 0, 0, 110),
+        BackgroundTransparency = 1,
+        Parent = vu35
+    })
+    local vu793 = vu721(vu36)
+    local vu794, vu795 = vu754(vu36)
+    local vu796 = vu771(vu36)
+    local vu797, v798 = vu724(vu36)
+    vu43 = v798
+    local function vu804(p799)
+        vu39 = p799
+        if vu793 then
+            vu793.Visible = p799 == "animals"
+        end
+        if vu794 then
+            vu794.Visible = p799 == "favorites"
+        end
+        if vu796 then
+            vu796.Visible = p799 == "actions"
+        end
+        if vu797 then
+            vu797.Visible = p799 == "stats"
+        end
+        if p799 == "favorites" and vu795 then
+            task.spawn(vu795)
+        end
+        local v800, v801, v802 = pairs(vu789)
+        while true do
+            local v803
+            v802, v803 = v800(v801, v802)
+            if v802 == nil then
+                break
+            end
+            vu84(v803, vu60, {
+                TextColor3 = v802 == p799 and vu7.Purple or vu7.TextDim
+            })
+        end
+    end
+    local v805, v806, vu807 = pairs(vu789)
+    while true do
+        local v808
+        vu807, v808 = v805(v806, vu807)
+        if vu807 == nil then
+            break
+        end
+        v808.MouseButton1Click:Connect(function()
+            vu804(vu807)
+        end)
+    end
+    local vu809 = nil
+    local vu810 = nil
+    local vu811 = nil
+    local function vu813(p812)
+        vu809 = true
+        vu810 = p812.Position
+        vu811 = vu35.Position
+    end
+    local function v814()
+        vu809 = false
+    end
+    v781.InputBegan:Connect(function(p815)
+        if p815.UserInputType == Enum.UserInputType.MouseButton1 then
+            vu813(p815)
+        end
+    end)
+    v781.InputEnded:Connect(v814)
+    v782.InputBegan:Connect(function(p816)
+        if p816.UserInputType == Enum.UserInputType.MouseButton1 then
+            vu813(p816)
+        end
+    end)
+    v782.InputEnded:Connect(v814)
+    vu10.InputChanged:Connect(function(p817)
+        if vu809 and p817.UserInputType == Enum.UserInputType.MouseMovement then
+            local v818 = p817.Position - vu810
+            vu35.Position = UDim2.new(vu811.X.Scale, vu811.X.Offset + v818.X, vu811.Y.Scale, vu811.Y.Offset + v818.Y)
+        end
+    end)
+    return vu43
+end
+local function vu820()
+    vu38 = not vu38
+    if vu35 then
+        vu35.Visible = vu38
+    end
+end
+vu10.InputBegan:Connect(function(p821, p822)
+    if not p822 then
+        if p821.KeyCode ~= vu1.TELEPORT_KEYBIND then
+            if p821.KeyCode ~= vu1.TOGGLE_GUI_KEYBIND then
+                if p821.KeyCode ~= vu1.INSTANT_CLONER_KEYBIND then
+                    if p821.KeyCode ~= vu1.KICK_SELF_KEYBIND then
+                        if p821.KeyCode ~= vu1.REJOIN_KEYBIND then
+                            if p821.KeyCode == vu1.FLOOR_STEAL_KEYBIND then
+                                vu1.FLOOR_STEAL_ENABLED = not vu1.FLOOR_STEAL_ENABLED
+                                vu97()
+                                if vu1.FLOOR_STEAL_ENABLED then
+                                    vu233()
+                                    vu89("Floor Steal Enabled", vu7.Cyan)
+                                else
+                                    vu234()
+                                    vu89("Floor Steal Disabled", vu7.Red)
+                                end
+                            end
+                        else
+                            vu553()
+                        end
+                    else
+                        vu548()
+                    end
+                else
+                    vu547()
+                end
+            else
+                vu820()
+            end
+        else
+            vu536()
+        end
+    end
+end)
+pcall(v106)
+pcall(v114)
+v819()
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+task.spawn(function()
+    if vu1.OptimizerEnabled then
+        pcall(vu298.Enable)
+        vu89("Load Tuff Optimizer Auto-Enabled", vu7.Success)
+    end
+end)
+task.spawn(function()
+    task.wait(1)
+    if vu1.INVISIBLE_BASE_WALLS_ENABLED then
+        vu246()
+    end
+    if vu1.FLOOR_STEAL_ENABLED then
+        vu233()
+    end
+    if vu1.ANTI_LAG_ENABLED then
+        vu336.Enable()
+    end
+    if vu1.ANTI_BEE_DISCO_ENABLED then
+        vu380.Enable()
+    end
+    if vu1.ANTI_RAGDOLL_V1_ENABLED then
+        vu397.Enable("v2")
+    elseif vu1.ANTI_RAGDOLL_V2_ENABLED then
+        vu397.Enable("v1")
+    end
+end)
+v626(vu43)
+vu34.Destroying:Connect(function()
+    vu631()
+    vu174()
+end)
+task.spawn(v297)
+if vu1.AUTO_TP_ENABLED then
+    task.spawn(v537)
+end
+vu14.Heartbeat:Connect(v229)
+if vu1.AUTO_HIDE_ENABLED then
+    task.spawn(function()
+        task.wait(2)
+        if vu35 and (vu35.Parent and vu38) then
+            vu820()
+        end
+    end)
+end
