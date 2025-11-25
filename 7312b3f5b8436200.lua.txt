@@ -1,6 +1,3 @@
--- ts file was generated at discord.gg/25ms
-
-
 local vu1 = {
     TELEPORT_KEYBIND = Enum.KeyCode.Q,
     TOGGLE_GUI_KEYBIND = Enum.KeyCode.U,
